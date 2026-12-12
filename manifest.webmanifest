@@ -1,0 +1,2 @@
+{"name":"Без сахара","short_name":"Без сахара","start_url":"./","scope":"./","display":"standalone","background_color":"#2a1033","theme_color":"#2a1033","lang":"ru",
+"icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-180.png","sizes":"180x180","type":"image/png"}]}
