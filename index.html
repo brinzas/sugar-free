@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Без сахара</title>
-<meta name="description" content="Трекер отказа от сахара: петля привычки, кнопка SOS, календарь, вес, значки, титулы и свои призы за этапы.">
+<meta name="description" content="Трекер отказа от сахара: живой таймер времени без сахара, окно «Зачем я это делаю», петля привычки, кнопка SOS, календарь, вес, значки, титулы и свои призы за этапы.">
 <meta name="theme-color" content="#2a1033">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -144,6 +144,28 @@ dialog::backdrop{background:rgba(20,6,24,.7)}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .res button{border:0;color:#fff;font-size:16px;padding:12px}
 #ok{background:#0f8a5f}#ate{background:var(--coral)}
+.clock{margin-top:18px;background:rgba(255,255,255,.08);border-radius:18px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.clock .lbl{font-size:14px;opacity:.8;width:100%}
+#clk{font-family:Unbounded;font-weight:800;font-size:clamp(24px,4.4vw,36px);font-variant-numeric:tabular-nums;line-height:1.1}
+#clk small{font-size:.55em;opacity:.75;margin:0 6px 0 2px}
+.clock button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);min-height:38px;padding:4px 12px;font-size:14px}
+#clkRec{font-size:14px;opacity:.75}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0 16px}
+.quick button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+#tdlg .mh{background:var(--plum)}
+.whyc{width:100%;max-width:340px;background:#fff;color:#2a1033;border-radius:18px;padding:14px 16px;text-align:left;border:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.whyc b{font-family:Unbounded;font-size:14px;display:block;margin-bottom:4px;color:#7a2f86}
+.whyc p{margin:0;font-size:17px;font-weight:700;line-height:1.35}
+.whyc span{display:block;font-size:13px;color:#7a2f86;margin-top:6px;font-weight:700}
+.whyl{list-style:none;padding:0;margin:0 0 16px}
+.whyl li{font-size:clamp(18px,3vw,22px);font-weight:700;line-height:1.35;padding:10px 0 10px 34px;border-top:1px solid var(--line);position:relative}
+.whyl li::before{content:'';position:absolute;left:4px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--mint)}
+#wdlg .mh{background:#7a2f86}
+#sosWhy{background:var(--plum2);border-radius:16px;padding:12px 14px;margin-bottom:16px}
+#sosWhy b{font-family:Unbounded;font-size:14px;color:#7a2f86}
+#sosWhy ul{margin:6px 0 0;padding-left:20px;font-weight:700}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);font-weight:600;margin:10px 0}
+.chk input{width:22px;height:22px;min-height:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:50;max-width:90vw;display:none}
 footer{font-size:14px;color:var(--mute)}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.wform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wform button{grid-column:1/-1}}
@@ -158,6 +180,12 @@ footer{font-size:14px;color:var(--mute)}
    <span id="rank">Новичок</span>
    <div id="big">0</div>
    <div id="bigl">дней без сахара</div>
+   <div class="clock" id="clockBox">
+    <div class="lbl" id="clkLbl">Без сахара уже</div>
+    <div id="clk">—</div>
+    <button id="clkSet">Изменить время</button>
+    <div id="clkRec"></div>
+   </div>
    <div class="stats">
     <div><b id="streak">0</b><span>серия подряд</span></div>
     <div><b id="since">—</b><span>дней с начала</span></div>
@@ -173,6 +201,7 @@ footer{font-size:14px;color:var(--mute)}
     <button id="tClean">Сегодня без сахара</button>
     <button id="tSlip" class="slip">Был срыв</button>
    </div>
+   <button class="whyc" id="whyCard"><b>Зачем я это делаю</b><p id="whyOne">Впиши свои причины — они помогут в трудную минуту</p><span id="whyMore">Открыть</span></button>
   </div>
  </div>
 </header>
@@ -294,6 +323,7 @@ footer{font-size:14px;color:var(--mute)}
 <dialog id="dlg" aria-labelledby="dlgT">
  <div class="mh"><h2 id="dlgT">Тяга пройдёт</h2><button id="close" aria-label="Закрыть">✕</button></div>
  <div class="mb">
+  <div id="sosWhy"></div>
   <div class="breath">
    <div class="orb" id="timer">10:00</div>
    <div>
@@ -306,6 +336,32 @@ footer{font-size:14px;color:var(--mute)}
   <p class="s mute" style="margin-top:0">Время запишется само: <b id="nowLbl"></b></p>
   <div id="qs"></div>
   <div class="res"><button id="ok">Справилась</button><button id="ate">Съела сладкое</button></div>
+ </div>
+</dialog>
+<dialog id="wdlg" aria-labelledby="wdT">
+ <div class="mh"><h2 id="wdT">Зачем я это делаю</h2><button id="wdClose" aria-label="Закрыть">✕</button></div>
+ <div class="mb">
+  <ul class="whyl" id="whyList"></ul>
+  <div id="whyEdit">
+   <label for="whyTx">Мои причины — каждая с новой строки</label>
+   <textarea id="whyTx" rows="6" placeholder="Хочу ровную энергию весь день, без провалов после обеда
+Хочу чистую кожу
+Хочу, чтобы дети видели здоровый пример
+Хочу влезть в любимое платье
+Не хочу зависеть от шоколадки"></textarea>
+   <label class="chk"><input type="checkbox" id="whyDaily"> Показывать это окно раз в день при открытии</label>
+  </div>
+  <div class="res"><button id="wdOk" style="background:#7a2f86">Сохранить</button><button id="wdEd" style="background:var(--mute)">Изменить</button></div>
+ </div>
+</dialog>
+<dialog id="tdlg" aria-labelledby="tdT">
+ <div class="mh"><h2 id="tdT">Когда это было?</h2><button id="tdClose" aria-label="Закрыть">✕</button></div>
+ <div class="mb">
+  <p id="tdTxt" style="margin-top:0"></p>
+  <div class="quick" id="quick"></div>
+  <label for="tdAt">Или точное время</label>
+  <input type="datetime-local" id="tdAt">
+  <div class="res"><button id="tdOk" style="background:var(--plum)">Сохранить</button><button id="tdNo" style="background:var(--mute)">Отмена</button></div>
  </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -324,7 +380,7 @@ const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const fmt=s=>pd(s).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c};
 
-const blank=()=>({start:'',goal:'',target:'',plan:{cue:'',nw:'',rew:''},prizes:{},days:{},weights:[],loops:[]});
+const blank=()=>({why:[],whyDaily:true,start:'',goal:'',target:'',plan:{cue:'',nw:'',rew:''},prizes:{},days:{},weights:[],loops:[]});
 let S;
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=blank()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -396,8 +452,8 @@ function render(){
  const prev=[0,...MS].filter(m=>m<=c.clean).pop()||0;
  const pz=S.prizes[nm];
  $('#nextBox').innerHTML=S.start?`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>Следующий приз: <b>${pz?esc(pz):'впиши в «Награды»'}</b></span><span>${c.clean} / ${nm}</span></div><div class="bar"><i style="width:${Math.min(100,(c.clean-prev)/(nm-prev)*100)}%"></i></div>`
-  :`<b>Начнём?</b> Выбери дату начала в календаре или <button id="go" style="min-height:36px;padding:2px 12px;margin-left:4px">начать сегодня</button>`;
- const go=$('#go');if(go)go.onclick=()=>{S.start=t;save();render();toast('Старт! Первый день — сегодня')};
+  :`<b>Начнём?</b> Выбери дату начала в календаре или <button id="go" style="min-height:36px;padding:2px 12px;margin-left:4px">начать отсчёт</button>`;
+ const go=$('#go');if(go)go.onclick=()=>askTime('start');
  $('#todayLbl').textContent=fmt(t);
  $('#tClean').classList.toggle('on',S.days[t]==='c');
  $('#tSlip').classList.toggle('on',S.days[t]==='x');
@@ -406,7 +462,7 @@ function render(){
  [['#pCue','cue'],['#pNew','nw'],['#pRew','rew']].forEach(([s,k])=>{if(document.activeElement!==$(s))$(s).value=S.plan[k]||''});
  const p=S.plan;
  $('#planTxt').innerHTML=`Когда <em>${esc(p.cue||'…')}</em>, я буду <em>${esc(p.nw||'…')}</em>, потому что это даёт мне <em>${esc(p.rew||'…')}</em>.`;
- cal();analysis();logList();
+ cal();analysis();logList();clock();whyRender();
  // xp
  const lvl=Math.floor(c.xp/100)+1;$('#xp').textContent=c.xp;$('#lvl').textContent=lvl;$('#xpBar').style.width=(c.xp%100)+'%';
  // prizes
@@ -437,7 +493,61 @@ $('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);cal()};
 $('#next').onclick=()=>{view.setMonth(view.getMonth()+1);cal()};
 const setToday=v=>{const t=today();if(S.days[t]===v)delete S.days[t];else S.days[t]=v;if(!S.start)S.start=t;save();render();
  if(S.days[t]==='c')toast('+10 опыта. Так держать!');if(S.days[t]==='x')toast('Срыв — это данные, не провал. Запиши петлю и продолжай.')};
-$('#tClean').onclick=()=>setToday('c');$('#tSlip').onclick=()=>setToday('x');
+$('#tClean').onclick=()=>setToday('c');
+$('#tSlip').onclick=()=>{if(S.days[today()]==='x')setToday('x');else askTime('slip')};
+$('#clkSet').onclick=()=>askTime('edit');
+
+/* live clock: time since last sugar */
+const lastT=()=>{if(S.lastTs)return S.lastTs;if(!S.start)return 0;
+ const sl=Object.keys(S.days).filter(k=>S.days[k]==='x'&&k>=S.start).sort().pop();return pd(sl?addD(sl,1):S.start).getTime()};
+const dur=ms=>{const m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return{d,h,m:m%60,s:Math.floor(ms/1e3)%60}};
+const durTxt=ms=>{const x=dur(ms);return(x.d?x.d+' '+plural(x.d,'день','дня','дней')+' ':'')+x.h+' ч '+x.m+' мин'};
+function clock(){const L=lastT();$('#clockBox').style.display=L?'':'none';if(!L)return;
+ const ms=Math.max(0,Date.now()-L),x=dur(ms);
+ $('#clk').innerHTML=(x.d?x.d+'<small>'+plural(x.d,'день','дня','дней')+'</small>':'')+pad(x.h)+':'+pad(x.m)+':'+pad(x.s);
+ const best=Math.max(S.bestMs||0,ms);$('#clkRec').textContent='Рекорд: '+durTxt(best)+(ms>=best&&ms>36e5?' — это сейчас!':'');
+ $('#clkLbl').textContent='Без сахара уже · с '+new Date(L).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
+const reset=ts=>{const L=lastT();if(L&&ts>L)S.bestMs=Math.max(S.bestMs||0,ts-L);S.lastTs=ts};
+
+/* why window */
+const wdlg=$('#wdlg');let whyI=0;
+function whyRender(){const W=S.why||[];
+ $('#whyOne').textContent=W.length?W[whyI%W.length]:'Впиши свои причины — они помогут в трудную минуту';
+ $('#whyMore').textContent=W.length>1?'Все причины ('+W.length+')':W.length?'Открыть':'Вписать причины';
+ $('#sosWhy').style.display=W.length?'':'none';
+ $('#sosWhy').innerHTML='<b>Помни, зачем ты это делаешь</b><ul>'+W.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+function whyOpen(edit){const W=S.why||[];edit=edit||!W.length;
+ $('#whyList').innerHTML=W.map(x=>'<li>'+esc(x)+'</li>').join('');$('#whyList').style.display=edit?'none':'';
+ $('#whyEdit').style.display=edit?'':'none';$('#whyTx').value=W.join('\n');$('#whyDaily').checked=S.whyDaily!==false;
+ $('#wdOk').textContent=edit?'Сохранить':'Я помню';$('#wdEd').style.display=edit?'none':'';wdlg.dataset.edit=edit?1:'';
+ if(!wdlg.open)wdlg.showModal()}
+$('#whyCard').onclick=()=>whyOpen();
+$('#wdEd').onclick=()=>whyOpen(true);
+$('#wdClose').onclick=()=>wdlg.close();
+$('#wdOk').onclick=()=>{if(wdlg.dataset.edit){S.why=$('#whyTx').value.split('\n').map(x=>x.trim()).filter(Boolean);S.whyDaily=$('#whyDaily').checked;save();render();
+ if(S.why.length){whyOpen(false);toast('Причины сохранены')}else wdlg.close()}else wdlg.close()};
+setInterval(()=>{if((S.why||[]).length>1){whyI++;$('#whyOne').textContent=S.why[whyI%S.why.length]}},8000);
+
+/* time picker */
+const tdlg=$('#tdlg');let tMode,tPick;
+const QUICK=[['Сейчас',0],['15 минут назад',15],['30 минут назад',30],['1 час назад',60],['2 часа назад',120],['3 часа назад',180],['5 часов назад',300]];
+const dtv=d=>dk(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+const TXT={start:['С какого момента считать?','Когда ты в последний раз ела сладкое? Отсчёт пойдёт с этого момента.'],
+ slip:['Когда был срыв?','Отметим срыв и начнём отсчёт заново с этого момента. Срыв — это данные, не провал.'],
+ edit:['Изменить время отсчёта','С какого момента ты без сахара?']};
+function askTime(m){tMode=m;$('#tdT').textContent=TXT[m][0];$('#tdTxt').textContent=TXT[m][1];
+ const now=new Date();$('#tdAt').max=dtv(now);$('#tdAt').value=dtv(m==='edit'&&lastT()?new Date(lastT()):now);tPick=null;
+ $('#quick').innerHTML=QUICK.map(([l,v])=>`<button type="button" data-v="${v}">${l}</button>`).join('');tdlg.showModal()}
+$('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#quick').children].forEach(x=>x.classList.toggle('on',x===b));
+ $('#tdAt').value=dtv(new Date(Date.now()-b.dataset.v*6e4));tPick=Date.now()-b.dataset.v*6e4};
+$('#tdAt').oninput=()=>{tPick=null;[...$('#quick').children].forEach(x=>x.classList.remove('on'))};
+$('#tdNo').onclick=$('#tdClose').onclick=()=>tdlg.close();
+$('#tdOk').onclick=()=>{const v=$('#tdAt').value;if(!v)return;const[dd,tt]=v.split('T'),[hh,mi]=tt.split(':').map(Number);
+ let ts=tPick??pd(dd).setHours(hh,mi);if(ts>Date.now())ts=Date.now();const k=dk(new Date(ts));
+ if(tMode==='start'){S.start=k;S.lastTs=ts;toast('Старт! Отсчёт идёт с '+new Date(ts).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))}
+ else if(tMode==='slip'){S.days[k]='x';reset(ts);if(!S.start)S.start=k;toast('Срыв записан. Отсчёт заново — ты справишься.')}
+ else{S.lastTs=ts;if(!S.start||k<S.start)S.start=k;toast('Время отсчёта изменено')}
+ save();tdlg.close();render()};
 
 /* inputs */
 $('#goal').oninput=e=>{S.goal=e.target.value;save()};
@@ -483,8 +593,8 @@ const closeD=()=>{clearInterval(tick);dlg.close()};
 $('#close').onclick=closeD;
 dlg.addEventListener('close',()=>clearInterval(tick));
 const rec=res=>{const l={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),res};Q.forEach(([k])=>{const v=$('#q_'+k).value.trim();if(v)l[k]=v});
- S.loops.push(l);if(!S.start)S.start=today();save();closeD();render();
- toast(res==='ok'?'Победа! +20 опыта. Тяга отступила.':'Записано (+5). Теперь ты знаешь свой сигнал — это и есть прогресс.')};
+ S.loops.push(l);if(!S.start)S.start=today();if(res==='ate'){S.days[today()]='x';reset(l.ts)}save();closeD();render();
+ toast(res==='ok'?'Победа! +20 опыта. Тяга отступила.':'Записано (+5), отсчёт начат заново. Теперь ты знаешь свой сигнал — это и есть прогресс.')};
 $('#ok').onclick=()=>rec('ok');$('#ate').onclick=()=>rec('ate');
 
 /* weight */
@@ -533,7 +643,9 @@ function toast(m,act,ms=3500){const t=$('#toast');t.innerHTML='';const s=documen
 function undo(m,f,ms=6000){toast(m,f,ms)}
 
 render();
+try{const k='nosugar.whySeen';if((S.why||[]).length&&S.whyDaily!==false&&localStorage.getItem(k)!==today()){localStorage.setItem(k,today());setTimeout(()=>whyOpen(false),500)}}catch(e){}
 setInterval(()=>{if($('#todayLbl').textContent!==fmt(today()))render()},60000);
+setInterval(clock,1000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
