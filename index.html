@@ -67,7 +67,7 @@ html{scroll-padding-top:72px}
 
 /* calendar */
 .calhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.calhead b{font-family:Unbounded;font-size:18px;flex:1;text-transform:capitalize}
+.calhead b{font-family:Unbounded;font-size:18px;flex:1}
 .modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .modes button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -420,7 +420,7 @@ function render(){
 let view=new Date();view.setDate(1);let mode='c';
 function cal(){
  const y=view.getFullYear(),m=view.getMonth(),t=today();
- $('#month').textContent=view.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+ const mn=view.toLocaleDateString('ru-RU',{month:'long'});$('#month').textContent=mn[0].toUpperCase()+mn.slice(1)+' '+y;
  const first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
  let h=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<div class="wd">${d}</div>`).join('');
  for(let i=0;i<first;i++)h+='<div></div>';
