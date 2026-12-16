@@ -161,9 +161,9 @@ html{scroll-padding-top:72px}
 .titles span{border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700;color:var(--mute)}
 .titles span.on{background:var(--mint);border-color:var(--mint);color:#0c2a1e}
 .titles span.cur{background:var(--plum);border-color:var(--plum);color:#fff}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
 .badge{text-align:center;font-size:13px;line-height:1.25}
-.badge svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.badge svg{width:58px;height:58px;display:block;margin:0 auto 6px}
 .badge.off{opacity:.38;filter:grayscale(1)}
 .prizes .p{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
 .prizes .p b{font-family:Unbounded;font-size:15px}
@@ -222,6 +222,29 @@ dialog::backdrop{background:rgba(20,6,24,.7)}
 .chk input{width:22px;height:22px;min-height:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:50;max-width:90vw;display:none}
 footer{font-size:14px;color:var(--mute)}
+/* onboarding + ring */
+.onb h1{font-size:clamp(26px,6vw,40px);margin:10px 0 8px;line-height:1.15}
+.onb p{opacity:.8;margin:0 0 18px}
+.step{display:inline-block;margin-top:16px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mint)}
+#sdlg .step{color:var(--mintd);margin:0 0 6px}
+.onbq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px}
+.onbq button{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3);min-height:56px;font-size:16px}
+.onbq button:hover{background:rgba(255,255,255,.18)}
+.onbq button.pick{grid-column:1/-1;background:var(--mint);color:#0c2a1e;border-color:var(--mint)}
+.ring{position:relative;width:min(250px,66vw);aspect-ratio:1;margin:8px 0 6px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .rbg{stroke:rgba(255,255,255,.13)}
+.ring .rfg{stroke:var(--mint);stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+#hero #big{all:unset;cursor:pointer;position:absolute;inset:16px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Unbounded;font-weight:800;line-height:1;color:#fff;text-align:center;font-size:64px}
+#hero #big:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+#hero #bigu{font-size:16px;font-weight:600;opacity:.85;margin-top:10px}
+.mile{font-size:15px;margin-bottom:10px}
+.mile b{color:var(--mint)}
+#hero #clk{font-size:clamp(17px,4.4vw,22px);font-weight:600}
+.nudge{display:inline-block;margin-top:16px;color:var(--mint);font-weight:700}
+.stats button.lnk{all:unset;cursor:pointer;font-family:Unbounded;font-size:16px;color:var(--mint);text-decoration:underline;text-underline-offset:3px;display:block;line-height:1.6}
+.dayq{width:100%;font-weight:700;opacity:.9}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.wform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wform button{grid-column:1/-1}}
 </style>
 </head>
@@ -232,28 +255,37 @@ footer{font-size:14px;color:var(--mute)}
   <div>
    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="22" height="22" rx="4" fill="#fff"/><path d="M7 15l6-6h22l-6 6z" fill="#e8dbe9"/><path d="M29 15l6-6v16l-6 6z" fill="#c9b5cc"/><path d="M4 36L36 4" stroke="#ff5146" stroke-width="4" stroke-linecap="round"/></svg>Без сахара<button id="acct" class="acct">Войти</button></div>
    <span id="rank">Ключ в кармане</span>
-   <div class="lbl0">Без сахара уже</div>
-   <button id="big" title="Нажми, чтобы сменить единицы">0<span id="bigu">дней</span></button>
-   <div id="clk">—</div>
-   <div class="since"><span id="clkLbl">Отсчёт ещё не начат</span><button id="clkSet">Изменить</button></div>
-   <div class="next" id="mile"></div>
-   <div class="stats">
-    <div><b id="clkRec">—</b><span>рекорд</span></div>
-    <div><b id="money">—</b><span>сэкономлено</span></div>
-    <div><b id="hours">—</b><span>времени сэкономлено</span></div>
-    <div><b id="wins">0</b><span>побед в SOS</span></div>
-    <div><b id="xpTop">0</b><span>очков опыта</span></div>
+   <div id="onb" class="onb">
+    <div class="step">Шаг 1 из 3</div>
+    <h1>Когда в последний раз было сладкое?</h1>
+    <p>С этого момента пойдёт отсчёт твоей свободы.</p>
+    <div class="onbq" id="onbq"></div>
    </div>
-   <form class="wq" id="wq"><label for="wqKg">Мой вес сегодня</label><div><input type="number" id="wqKg" step="0.1" min="20" max="400" inputmode="decimal" placeholder="кг"><button type="submit">Записать</button></div><span id="wqLast"></span></form>
-   <div class="next" id="nextBox"></div>
+   <div id="run">
+    <div class="lbl0">Без сахара уже</div>
+    <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rbg" cx="60" cy="60" r="54"/><circle class="rfg" id="ringP" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+     <button id="big" title="Нажми, чтобы сменить единицы">0<span id="bigu">дней</span></button></div>
+    <div class="mile" id="mile"></div>
+    <div id="clk">—</div>
+    <div class="since"><span id="clkLbl"></span><button id="clkSet">Изменить</button></div>
+    <div class="stats">
+     <div><b id="clkRec">—</b><span>рекорд</span></div>
+     <div><b id="money">—</b><span>сэкономлено</span></div>
+     <div><b id="hours">—</b><span>времени сэкономлено</span></div>
+     <div><b id="wins">0</b><span>побед в SOS</span></div>
+    </div>
+    <a class="nudge" id="wNudge" href="#weight" style="display:none">Пора взвеситься? →</a>
+    <div class="next" id="nextBox"></div>
+   </div>
   </div>
   <div class="sosbox">
    <button id="sos" aria-label="SOS: хочется сладкого">SOS<small>хочу сладкое</small></button>
    <div class="s" style="opacity:.8">Сегодня, <span id="todayLbl"></span></div>
    <button class="pledge" id="pledge">Обещаю себе: сегодня без сахара</button>
-   <div class="today">
-    <button id="tClean">Сегодня без сахара</button>
-    <button id="tSlip" class="slip">Был срыв</button>
+   <div class="today" id="dayBox">
+    <div class="dayq">Как прошёл день?</div>
+    <button id="tClean">Без сахара</button>
+    <button id="tSlip" class="slip">Было сладкое</button>
    </div>
    <button class="whyc" id="whyCard"><b>Зачем я это делаю</b><p id="whyOne">Впиши свои причины — они помогут в трудную минуту</p><span id="whyMore">Открыть</span></button>
   </div>
@@ -261,7 +293,7 @@ footer{font-size:14px;color:var(--mute)}
 </header>
 
 <nav class="scroll" aria-label="Разделы">
- <a href="#body">Что происходит</a><a href="#calendar">Календарь</a><a href="#loop">Петля привычки</a><a href="#rewards">Награды</a><a href="#weight">Вес</a><a href="#account">Кабинет</a><a href="#data">Данные</a>
+ <a href="#body">Что происходит</a><a href="#calendar">Календарь</a><a href="#loop">Петля привычки</a><a href="#rewards">Награды</a><a href="#weight">Вес</a><a href="#account">Кабинет</a><a href="#data">Настройки</a>
 </nav>
 
 <section id="body" class="band alt">
@@ -273,32 +305,17 @@ footer{font-size:14px;color:var(--mute)}
 </section>
 
 <section id="calendar" class="band">
- <div class="wrap g2">
-  <div>
-   <h2>Календарь</h2>
-   <div class="modes" id="modes">
-    <button data-m="c" class="on">Отметить: без сахара</button>
-    <button data-m="x">Отметить: срыв</button>
-    <button data-m="0">Стереть</button>
-    <button data-m="st">Дата начала</button>
-   </div>
-   <div class="calhead"><button id="prev" aria-label="Предыдущий месяц">‹</button><b id="month"></b><button id="next" aria-label="Следующий месяц">›</button></div>
-   <div class="cal" id="cal"></div>
-   <div class="legend"><span><i style="background:var(--mint)"></i>без сахара</span><span><i style="background:var(--coral)"></i>срыв</span><span><i style="border:2px dashed var(--mintd)"></i>дата начала</span></div>
+ <div class="wrap" style="max-width:560px;margin-left:0">
+  <h2>Календарь</h2>
+  <div class="modes" id="modes">
+   <button data-m="c" class="on">Отметить: без сахара</button>
+   <button data-m="x">Отметить: срыв</button>
+   <button data-m="0">Стереть</button>
   </div>
-  <div>
-   <h2>Цель</h2>
-   <div class="card">
-    <div class="fld"><label for="goal">Моя цель и зачем мне это</label><textarea id="goal" rows="3" placeholder="Например: 90 дней без добавленного сахара, чтобы ровная энергия и чистая кожа"></textarea></div>
-    <div class="g2" style="gap:12px">
-     <div class="fld"><label for="start">Дата начала</label><input type="date" id="start"></div>
-     <div class="fld"><label for="target">Целевой вес, кг</label><input type="number" id="target" step="0.1" inputmode="decimal"></div>
-     <div class="fld"><label for="spend">Трачу на сладкое в день, ₽</label><input type="number" id="spend" min="0" step="10" inputmode="decimal" placeholder="например, 250"></div>
-     <div class="fld"><label for="spendMin">Минут в день уходит на сладкое</label><input type="number" id="spendMin" min="0" step="5" inputmode="numeric" placeholder="например, 20"></div>
-    </div>
-    <p class="s mute" style="margin:0">Тап по дню в календаре ставит отметку выбранного вида. Новая привычка в среднем закрепляется около 66 дней (Lally и др., 2009) — от 18 до 254 у разных людей.</p>
-   </div>
-  </div>
+  <div class="calhead"><button id="prev" aria-label="Предыдущий месяц">‹</button><b id="month"></b><button id="next" aria-label="Следующий месяц">›</button></div>
+  <div class="cal" id="cal"></div>
+  <div class="legend"><span><i style="background:var(--mint)"></i>без сахара</span><span><i style="background:var(--coral)"></i>срыв</span><span><i style="border:2px dashed var(--mintd)"></i>старт</span></div>
+  <p class="s mute">Выбери вид отметки и нажми на день. Новая привычка в среднем закрепляется около 66 дней (Lally и др., 2009) — от 18 до 254 у разных людей.</p>
  </div>
 </section>
 
@@ -338,10 +355,7 @@ footer{font-size:14px;color:var(--mute)}
    <div>
     <h3>Титулы</h3>
     <div class="titles" id="titles"></div>
-    <h3 style="margin-top:22px">Опыт</h3>
-    <div class="xp"><b id="xp">0</b><span class="mute">очков · уровень <span id="lvl">1</span></span></div>
-    <div class="bar" style="background:var(--line)"><i id="xpBar" style="width:0"></i></div>
-    <p class="s mute">+10 за отмеченный день без сахара, +15 за победу в SOS, +5 за запись петли, +3 за взвешивание, +2 за обещание.</p>
+    <p class="s mute">Титул растёт вместе со временем без сахара. После срыва отсчёт идёт заново, а рекорд сохраняется.</p>
    </div>
    <div class="card prizes">
     <h3>Мои призы за этапы</h3>
@@ -350,9 +364,10 @@ footer{font-size:14px;color:var(--mute)}
    </div>
   </div>
   <h3 style="margin-top:30px">Рубежи</h3>
-  <p class="s mute" style="margin-top:0">Считаются от момента отсчёта, как в счётчиках трезвости. После срыва начинаются заново, рекорд сохраняется.</p>
+  <p class="s mute" style="margin-top:0">Ближайшие рубежи и даты, когда ты их пройдёшь.</p>
   <ul class="miles" id="miles"></ul>
-  <h3 style="margin-top:30px">Значки</h3>
+  <h3 style="margin-top:30px">Достижения</h3>
+  <p class="s mute" style="margin-top:0">За то, что помогает освободиться: победы в SOS, записи петли, план замены.</p>
   <div class="badges" id="badges"></div>
  </div>
 </section>
@@ -404,14 +419,18 @@ footer{font-size:14px;color:var(--mute)}
 
 <section id="data" class="band">
  <div class="wrap">
-  <h2>Данные</h2>
-  <p class="mute" style="max-width:62ch">Без входа всё хранится только в этом браузере. После входа в кабинет данные сохраняются на сервере. Резервную копию можно сделать в любом случае.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap">
-   <button id="exp">Скопировать резервную копию</button>
-   <button id="imp">Вставить из копии</button>
-   <button id="reset" style="color:var(--coral)">Стереть всё</button>
+  <h2>Настройки</h2>
+  <button id="setOpen" style="background:var(--plum);color:#fff;border-color:var(--plum)">Цель, траты и целевой вес</button>
+  <div id="bk">
+   <h3 style="margin-top:24px">Резервная копия</h3>
+   <p class="mute" style="max-width:62ch;margin-top:0">Без входа всё хранится только в этом браузере. Войди в кабинет, чтобы данные сохранялись на сервере, или сделай копию вручную.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button id="exp">Скопировать резервную копию</button>
+    <button id="imp">Вставить из копии</button>
+    <button id="reset" style="color:var(--coral)">Стереть всё</button>
+   </div>
+   <textarea id="io" rows="4" style="margin-top:12px;display:none" aria-label="Резервная копия"></textarea>
   </div>
-  <textarea id="io" rows="4" style="margin-top:12px;display:none" aria-label="Резервная копия"></textarea>
   <footer style="margin-top:28px">Не заменяет консультацию врача. При диабете и других заболеваниях согласуй изменения в питании со специалистом.</footer>
  </div>
 </section>
@@ -453,6 +472,7 @@ footer{font-size:14px;color:var(--mute)}
 <dialog id="wdlg" aria-labelledby="wdT">
  <div class="mh"><h2 id="wdT">Зачем я это делаю</h2><button id="wdClose" aria-label="Закрыть">✕</button></div>
  <div class="mb">
+  <div class="step" id="wStep" style="display:none;color:#7a2f86;margin:0 0 6px">Шаг 2 из 3</div>
   <ul class="whyl" id="whyList"></ul>
   <div id="whyEdit">
    <label for="whyTx">Мои причины — каждая с новой строки</label>
@@ -474,6 +494,20 @@ footer{font-size:14px;color:var(--mute)}
   <label for="tdAt">Или точное время</label>
   <input type="datetime-local" id="tdAt">
   <div class="res"><button id="tdOk" style="background:var(--plum)">Сохранить</button><button id="tdNo" style="background:var(--mute)">Отмена</button></div>
+ </div>
+</dialog>
+<dialog id="sdlg" aria-labelledby="sdT">
+ <div class="mh"><h2 id="sdT">Цель и траты</h2><button id="sdClose" aria-label="Закрыть">✕</button></div>
+ <div class="mb">
+  <div class="step" id="sStep" style="display:none">Шаг 3 из 3</div>
+  <p class="s mute" style="margin-top:0">Это нужно, чтобы считать, сколько денег и времени уже сэкономлено. Можно заполнить потом.</p>
+  <div class="g2" style="gap:12px">
+   <div class="fld"><label for="spend">Трачу на сладкое в день, ₽</label><input type="number" id="spend" min="0" step="10" inputmode="decimal" placeholder="например, 250"></div>
+   <div class="fld"><label for="spendMin">Минут в день уходит на сладкое</label><input type="number" id="spendMin" min="0" step="5" inputmode="numeric" placeholder="например, 20"></div>
+  </div>
+  <div class="fld"><label for="goal">Моя цель</label><textarea id="goal" rows="2" placeholder="Например: 90 дней без добавленного сахара"></textarea></div>
+  <div class="fld"><label for="target">Целевой вес, кг (если важно)</label><input type="number" id="target" step="0.1" inputmode="decimal"></div>
+  <button id="sdOk" style="width:100%;background:var(--plum);color:#fff;border-color:var(--plum)">Готово</button>
  </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -527,20 +561,11 @@ function calc(){
  const ws=[...S.weights].sort((a,b)=>a.date<b.date?-1:1);
  const lost=ws.length>1?ws[0].kg-ws[ws.length-1].kg:0;
  const L=lastT(),ms=L?Math.max(0,Date.now()-L):0,sd=Math.floor(ms/864e5),bd=Math.floor(Math.max(S.bestMs||0,ms)/864e5);
- const xp=clean*10+wins*15+S.loops.length*5+S.weights.length*3+Object.keys(S.pledges||{}).length*2;
- return{sd,bd,clean,streak,best,wins,ws,lost,xp,slips:Object.values(S.days).filter(v=>v==='x').length};
+ return{sd,bd,clean,streak,best,wins,ws,lost,slips:Object.values(S.days).filter(v=>v==='x').length};
 }
 const BADGES=[
- ['Первый шаг','1','Первые сутки без сахара',c=>c.bd>=1||c.clean>=1],
- ['Три дня','3','3 дня без сахара',c=>c.bd>=3],
- ['Неделя','7','7 дней без сахара',c=>c.bd>=7],
- ['Две недели','14','14 дней',c=>c.bd>=14],
- ['21 день','21','21 день',c=>c.bd>=21],
- ['Месяц','30','30 дней',c=>c.bd>=30],
- ['Привычка','66','66 дней',c=>c.bd>=66],
- ['Сто дней','100','100 дней',c=>c.bd>=100],
- ['Серия 7','С7','7 дней подряд',c=>c.best>=7],
- ['Серия 30','С30','30 дней подряд',c=>c.best>=30],
+ ['Серия 7','С7','7 отмеченных дней подряд',c=>c.best>=7],
+ ['Серия 30','С30','30 отмеченных дней подряд',c=>c.best>=30],
  ['Первая победа','SOS','Победить тягу в SOS',c=>c.wins>=1],
  ['Боец','×10','10 побед в SOS',c=>c.wins>=10],
  ['Детектив','5','5 записей петли',c=>S.loops.length>=5],
@@ -556,7 +581,8 @@ const medal=(txt,i)=>`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M26 4
 
 function render(){
  const c=calc(),t=today();
- $('#wins').textContent=c.wins;$('#xpTop').textContent=c.xp;
+ $('#wins').textContent=c.wins;
+ onbRender();
  let ti=0;TITLES.forEach((x,i)=>{if(c.sd>=x[0])ti=i});
  $('#rank').textContent=TITLES[ti][1];
  $('#titles').innerHTML=TITLES.map((x,i)=>`<span class="${i===ti?'cur':i<ti?'on':''}">${x[1]} · ${x[0]}</span>`).join('');
@@ -565,20 +591,20 @@ function render(){
  const prev=[0,...MS].filter(m=>m<=c.sd).pop()||0;
  const pz=S.prizes[nm];
  $('#nextBox').innerHTML=lastT()?`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>Следующий приз: <b>${pz?esc(pz):'впиши в «Награды»'}</b></span><span>${c.sd} / ${nm} ${plural(nm,'дня','дней','дней')}</span></div><div class="bar"><i style="width:${Math.min(100,(c.sd-prev)/(nm-prev)*100)}%"></i></div>`
-  :`<b>Начнём?</b> Когда в последний раз было сладкое? <button id="go" style="min-height:36px;padding:2px 12px;margin-left:4px">начать отсчёт</button>`;
- const go=$('#go');if(go)go.onclick=()=>askTime('start');
+  :'';
  $('#todayLbl').textContent=fmt(t);
  $('#tClean').classList.toggle('on',S.days[t]==='c');
  $('#tSlip').classList.toggle('on',S.days[t]==='x');
+ const eve=new Date().getHours()>=18,marked=!!S.days[t];lastEve=eve;
+ $('#dayBox').style.display=lastT()&&(eve||marked)?'':'none';
+ $('#pledge').style.display=lastT()&&!eve&&!marked?'':'none';
  const pl=!!(S.pledges||{})[t];$('#pledge').classList.toggle('on',pl);$('#pledge').textContent=pl?'Обещание на сегодня дано':'Обещаю себе: сегодня без сахара';
  // goal inputs (don't overwrite focused)
- [['#goal','goal'],['#start','start'],['#target','target'],['#spend','spend'],['#spendMin','spendMin']].forEach(([s,k])=>{if(document.activeElement!==$(s))$(s).value=S[k]||''});
+ [['#goal','goal'],['#target','target'],['#spend','spend'],['#spendMin','spendMin']].forEach(([s,k])=>{if(document.activeElement!==$(s))$(s).value=S[k]||''});
  [['#pCue','cue'],['#pNew','nw'],['#pRew','rew']].forEach(([s,k])=>{if(document.activeElement!==$(s))$(s).value=S.plan[k]||''});
  const p=S.plan;
  $('#planTxt').innerHTML=`Когда <em>${esc(p.cue||'…')}</em>, я буду <em>${esc(p.nw||'…')}</em>, потому что это даёт мне <em>${esc(p.rew||'…')}</em>.`;
  cal();analysis();logList();clock();whyRender();stages();acctRender();
- // xp
- const lvl=Math.floor(c.xp/100)+1;$('#xp').textContent=c.xp;$('#lvl').textContent=lvl;$('#xpBar').style.width=(c.xp%100)+'%';
  // prizes
  const pe=$('#prizes');
  if(!pe.contains(document.activeElement))pe.innerHTML=MS.map(m=>`<div class="p ${c.bd>=m?'got':''}"><b>${m} ${plural(m,'день','дня','дней')}</b><input id="pz${m}" data-m="${m}" value="${esc(S.prizes[m]||'')}" placeholder="${c.bd>=m?'открыт!':'мой приз'}" aria-label="Приз за ${m} дней"></div>`).join('');
@@ -599,14 +625,14 @@ function cal(){
  $('#cal').innerHTML=h;
 }
 $('#cal').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
- if(k>today()&&mode!=='st'){toast('Этот день ещё не наступил');return}
- if(mode==='st'){S.start=k}else if(mode==='0'){delete S.days[k]}else{S.days[k]=mode}
+ if(k>today()){toast('Этот день ещё не наступил');return}
+ if(mode==='0'){delete S.days[k]}else{S.days[k]=mode}
  save();render()};
 $('#modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[...$('#modes').children].forEach(x=>x.classList.toggle('on',x===b))};
 $('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);cal()};
 $('#next').onclick=()=>{view.setMonth(view.getMonth()+1);cal()};
 const setToday=v=>{const t=today();if(S.days[t]===v)delete S.days[t];else S.days[t]=v;if(!S.start)S.start=t;save();render();
- if(S.days[t]==='c')toast('+10 опыта. Так держать!');if(S.days[t]==='x')toast('Срыв — это данные, не провал. Запиши петлю и продолжай.')};
+ if(S.days[t]==='c')toast('Ещё один свободный день. Так держать!');if(S.days[t]==='x')toast('Срыв — это данные, не провал. Запиши петлю и продолжай.')};
 $('#tClean').onclick=()=>setToday('c');
 $('#tSlip').onclick=()=>{if(S.days[today()]==='x')setToday('x');else askTime('slip')};
 $('#clkSet').onclick=()=>askTime('edit');
@@ -625,20 +651,23 @@ function brk(L){const a=new Date(L),b=new Date();let mo=(b.getFullYear()-a.getFu
  const y=Math.floor(mo/12);mo%=12;
  return(y?y+' '+plural(y,'год','года','лет')+' ':'')+(mo||y?mo+' мес ':'')+(d||mo||y?d+' дн ':'')+pad(h)+' ч '+pad(mi)+' мин '+pad(se)+' с'}
 const money=v=>Math.round(v).toLocaleString('ru-RU')+' ₽';
-let lastSd=-1;
+let lastSd=-1,milesKey='';
 function clock(){const L=lastT();
- if(!L){$('#big').firstChild.textContent='0';$('#bigu').textContent='дней';$('#clk').textContent='';$('#clkLbl').textContent='Отсчёт ещё не начат';$('#mile').style.display='none';['#clkRec','#money','#hours'].forEach(x=>$(x).textContent='—');return}
- const ms=Math.max(0,Date.now()-L),u=UNITS[(S.unit||0)%UNITS.length],n=Math.floor(ms/u[0]);
- $('#big').firstChild.textContent=n.toLocaleString('ru-RU');$('#bigu').textContent=plural(n,...u[1]);
+ if(!L)return;
+ const ms=Math.max(0,Date.now()-L),u=UNITS[(S.unit||0)%UNITS.length],n=Math.floor(ms/u[0]),ns=n.toLocaleString('ru-RU');
+ $('#big').firstChild.textContent=ns;$('#bigu').textContent=plural(n,...u[1]);
+ $('#big').style.fontSize=(ns.length<=2?72:ns.length<=3?62:ns.length<=5?46:34)+'px';
  $('#clk').textContent=brk(L);
  $('#clkLbl').textContent='с '+new Date(L).toLocaleString('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
  const hrs=ms/36e5,ni=MILES.findIndex(m=>m[0]>hrs),nx=MILES[ni<0?MILES.length-1:ni],pv=ni>0?MILES[ni-1][0]:0;
- $('#mile').style.display='';
- $('#mile').innerHTML=ni<0?'<b>Все рубежи пройдены!</b>':`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>Следующий рубеж: <b>${nx[1]}</b></span><span>осталось ${durTxt(nx[0]*36e5-ms)}</span></div><div class="bar"><i style="width:${Math.min(100,(hrs-pv)/(nx[0]-pv)*100)}%"></i></div>`;
+ const pct=ni<0?1:Math.min(1,(hrs-pv)/(nx[0]-pv));$('#ringP').style.strokeDashoffset=String(100-pct*100);
+ $('#mile').innerHTML=ni<0?'<b>Все рубежи пройдены!</b>':`До рубежа <b>«${nx[1]}»</b> — ${durTxt(nx[0]*36e5-ms)}`;
  const best=Math.max(S.bestMs||0,ms);$('#clkRec').textContent=durTxt(best).replace(/ 0 мин$/,'');
- const days=ms/864e5;$('#money').textContent=S.spend?money(days*S.spend):'—';
- $('#hours').textContent=S.spendMin?(Math.floor(days*S.spendMin/60)+' ч '+Math.floor(days*S.spendMin%60)+' мин'):'—';
- const mh=$('#miles');mh.innerHTML=MILES.map((m,i)=>`<li class="${m[0]<=hrs?'got':i===ni?'nx':''}"><b>${m[1]}</b>${m[0]<=hrs?'пройден':new Date(L+m[0]*36e5).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'})}</li>`).join('');
+ const days=ms/864e5;
+ if(S.spend)$('#money').textContent=money(days*S.spend);else if(!$('#money .lnk'))$('#money').innerHTML='<button class="lnk" data-set>указать</button>';
+ if(S.spendMin)$('#hours').textContent=Math.floor(days*S.spendMin/60)+' ч '+Math.floor(days*S.spendMin%60)+' мин';else if(!$('#hours .lnk'))$('#hours').innerHTML='<button class="lnk" data-set>указать</button>';
+ const got=MILES.filter(m=>m[0]<=hrs).length,mk=`${got}|${ni}|${L}`;if(mk!==milesKey){milesKey=mk;
+ $('#miles').innerHTML=(got?`<li class="got"><b>Пройдено: ${got}</b>последний — ${MILES[got-1][1]}</li>`:'')+MILES.slice(got,got+5).map((m,i)=>`<li class="${i===0?'nx':''}"><b>${m[1]}</b>${new Date(L+m[0]*36e5).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'})}</li>`).join('')}
  const sd=Math.floor(days);if(lastSd>=0&&sd!==lastSd){lastSd=sd;render();return}lastSd=sd}
 setInterval(stages,60000);
 $('#big').onclick=()=>{S.unit=((S.unit||0)+1)%UNITS.length;save();clock()};
@@ -692,6 +721,7 @@ function whyRender(){const W=S.why||[];
  $('#sosWhy').style.display=W.length?'':'none';
  $('#sosWhy').innerHTML='<b>Помни, зачем ты это делаешь</b><ul>'+W.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
 function whyOpen(edit){const W=S.why||[];edit=edit||!W.length;
+ $('#wStep').style.display=onb===2?'':'none';
  $('#whyList').innerHTML=W.map(x=>'<li>'+esc(x)+'</li>').join('');$('#whyList').style.display=edit?'none':'';
  $('#whyEdit').style.display=edit?'':'none';$('#whyTx').value=W.join('\n');$('#whyDaily').checked=S.whyDaily!==false;
  $('#wdOk').textContent=edit?'Сохранить':'Я помню';$('#wdEd').style.display=edit?'none':'';wdlg.dataset.edit=edit?1:'';
@@ -700,7 +730,7 @@ $('#whyCard').onclick=()=>whyOpen();
 $('#wdEd').onclick=()=>whyOpen(true);
 $('#wdClose').onclick=()=>wdlg.close();
 $('#wdOk').onclick=()=>{if(wdlg.dataset.edit){S.why=$('#whyTx').value.split('\n').map(x=>x.trim()).filter(Boolean);S.whyDaily=$('#whyDaily').checked;save();render();
- if(S.why.length){whyOpen(false);toast('Причины сохранены')}else wdlg.close()}else wdlg.close()};
+ if(S.why.length&&!onb){whyOpen(false);toast('Причины сохранены')}else wdlg.close()}else wdlg.close()};
 setInterval(()=>{if((S.why||[]).length>1){whyI++;$('#whyOne').textContent=S.why[whyI%S.why.length]}},8000);
 
 /* time picker */
@@ -719,19 +749,40 @@ $('#tdAt').oninput=()=>{tPick=null;[...$('#quick').children].forEach(x=>x.classL
 $('#tdNo').onclick=$('#tdClose').onclick=()=>tdlg.close();
 $('#tdOk').onclick=()=>{const v=$('#tdAt').value;if(!v)return;const[dd,tt]=v.split('T'),[hh,mi]=tt.split(':').map(Number);
  let ts=tPick??pd(dd).setHours(hh,mi);if(ts>Date.now())ts=Date.now();const k=dk(new Date(ts));
- if(tMode==='start'){S.start=k;S.lastTs=ts;toast('Старт! Отсчёт идёт с '+new Date(ts).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))}
+ if(tMode==='start'){startAt(ts);tdlg.close();return}
  else if(tMode==='slip'){S.days[k]='x';reset(ts);if(!S.start)S.start=k;toast('Срыв записан. Отсчёт заново — ты справишься.')}
  else{S.lastTs=ts;if(!S.start||k<S.start)S.start=k;toast('Время отсчёта изменено')}
  save();tdlg.close();render()};
 
+/* onboarding: 1) when 2) why 3) spend */
+let onb=0,lastEve=null;
+function onbRender(){const on=!lastT();$('#onb').style.display=on?'':'none';$('#run').style.display=on?'none':'';$('#sos').parentElement.style.justifyContent=on?'flex-start':''}
+function onbOpts(){const now=new Date(),h=now.getHours(),o=[['Только что',now.getTime()],['Час назад',now.getTime()-36e5]];
+ const m=new Date(now);m.setHours(9,0,0,0);if(h>=11)o.push(['Сегодня утром',m.getTime()]);
+ const y=new Date(now);y.setDate(y.getDate()-1);y.setHours(21,0,0,0);o.push(['Вчера вечером',y.getTime()]);
+ if(o.length<4){const y2=new Date(now);y2.setDate(y2.getDate()-1);y2.setHours(15,0,0,0);o.splice(2,0,['Вчера днём',y2.getTime()])}
+ $('#onbq').innerHTML=o.map(([l,v])=>`<button data-ts="${v}">${l}</button>`).join('')+'<button class="pick" data-pick>Выбрать дату и время</button>'}
+onbOpts();
+$('#onbq').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pick){askTime('start');return}startAt(+b.dataset.ts)};
+function startAt(ts){const first=!lastT();S.start=dk(new Date(ts));S.lastTs=ts;save();render();
+ if(first&&!(S.why||[]).length){onb=2;toast('Старт! Отсчёт пошёл.');setTimeout(()=>whyOpen(true),400)}
+ else if(first&&!S.spend){onb=3;openSet()}
+ else toast('Старт! Отсчёт идёт с '+new Date(ts).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}
+wdlg.addEventListener('close',()=>{if(onb===2){if(S.spend){onb=0;toast('Готово! Свобода уже считается.')}else{onb=3;setTimeout(openSet,250)}}});
+const sdlg=$('#sdlg');
+function openSet(){$('#sStep').style.display=onb===3?'':'none';$('#sdOk').textContent=onb===3?'Готово, поехали':'Готово';if(!sdlg.open)sdlg.showModal()}
+$('#sdOk').onclick=$('#sdClose').onclick=()=>sdlg.close();
+sdlg.addEventListener('close',()=>{render();if(onb===3){onb=0;toast('Готово! Свобода уже считается.')}});
+$('#setOpen').onclick=()=>openSet();
+$('#hero').addEventListener('click',e=>{if(e.target.closest('[data-set]'))openSet()});
+
 /* inputs */
 $('#goal').oninput=e=>{S.goal=e.target.value;save()};
 $('#goal').onchange=render;
-$('#start').onchange=e=>{S.start=e.target.value;save();render()};
 $('#target').onchange=e=>{S.target=e.target.value;save();render()};
 $('#spend').oninput=e=>{S.spend=e.target.value;save();clock()};
 $('#spendMin').oninput=e=>{S.spendMin=e.target.value;save();clock()};
-$('#pledge').onclick=()=>{const t=today();S.pledges=S.pledges||{};if(S.pledges[t])delete S.pledges[t];else{S.pledges[t]=Date.now();toast('Обещание дано. Только сегодня — ты справишься. +2 опыта')}save();render()};
+$('#pledge').onclick=()=>{const t=today();S.pledges=S.pledges||{};if(S.pledges[t])delete S.pledges[t];else{S.pledges[t]=Date.now();toast('Обещание дано. Только сегодня — ты справишься.')}save();render()};
 [['#pCue','cue'],['#pNew','nw'],['#pRew','rew']].forEach(([s,k])=>{$(s).oninput=e=>{S.plan[k]=e.target.value;save();const p=S.plan;$('#planTxt').innerHTML=`Когда <em>${esc(p.cue||'…')}</em>, я буду <em>${esc(p.nw||'…')}</em>, потому что это даёт мне <em>${esc(p.rew||'…')}</em>.`};$(s).onchange=render});
 $('#prizes').addEventListener('input',e=>{const m=e.target.dataset.m;if(!m)return;S.prizes[m]=e.target.value;save()});
 $('#prizes').addEventListener('focusout',()=>setTimeout(render,0));
@@ -773,7 +824,7 @@ $('#close').onclick=closeD;
 dlg.addEventListener('close',()=>clearInterval(tick));
 const rec=res=>{const l={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),res};Q.forEach(([k])=>{const v=$('#q_'+k).value.trim();if(v)l[k]=v});
  S.loops.push(l);if(!S.start)S.start=today();if(res==='ate'){S.days[today()]='x';reset(l.ts)}save();closeD();render();
- toast(res==='ok'?'Победа! +20 опыта. Тяга отступила.':'Записано (+5), отсчёт начат заново. Теперь ты знаешь свой сигнал — это и есть прогресс.')};
+ toast(res==='ok'?'Победа! Тяга отступила.':'Записано, отсчёт начат заново. Рекорд сохранён, а свой сигнал ты теперь знаешь — это и есть прогресс.')};
 $('#ok').onclick=()=>rec('ok');$('#ate').onclick=()=>rec('ate');
 
 /* weight */
@@ -783,7 +834,7 @@ function weights(c){
  $('#wDelta').textContent=ws.length>1?((last.kg-ws[0].kg)>0?'+':'')+(last.kg-ws[0].kg).toFixed(1):'—';
  $('#wLeft').textContent=last&&S.target?Math.max(0,last.kg-S.target).toFixed(1):'—';
  $('#wlist').innerHTML=[...ws].reverse().map(w=>`<li><b>${w.kg.toFixed(1)} кг</b><span class="mute">${fmt(w.date)}</span><button data-id="${esc(w.id)}" aria-label="Удалить замер">Удалить</button></li>`).join('')||'<li class="mute">Замеров пока нет.</li>';
- $('#wqLast').textContent=last?'Последний замер: '+last.kg.toFixed(1)+' кг, '+fmt(last.date)+(ws.length>1?' · всего '+((last.kg-ws[0].kg)>0?'+':'')+(last.kg-ws[0].kg).toFixed(1)+' кг':''):'';
+ $('#wNudge').style.display=last&&lastT()&&diff(last.date,today())>=7?'':'none';
  draw();
 }
 function draw(){
@@ -806,9 +857,6 @@ $('#wDate').value=today();
 $('#wform').onsubmit=e=>{e.preventDefault();const kg=parseFloat($('#wKg').value),date=$('#wDate').value;if(!kg||!date)return;
  const ex=S.weights.find(w=>w.date===date);if(ex)ex.kg=kg;else S.weights.push({id:Date.now().toString(36),date,kg});
  save();$('#wKg').value='';render();toast('Записано: '+kg.toFixed(1)+' кг')};
-$('#wq').onsubmit=e=>{e.preventDefault();const kg=parseFloat(String($('#wqKg').value).replace(',','.'));if(!kg||kg<20||kg>400){toast('Введи вес в килограммах');return}
- const date=today(),ex=S.weights.find(w=>w.date===date);if(ex)ex.kg=kg;else S.weights.push({id:Date.now().toString(36),date,kg});
- save();$('#wqKg').value='';$('#wqKg').blur();render();toast('Вес записан: '+kg.toFixed(1)+' кг. +3 опыта')};
 $('#wlist').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const i=S.weights.findIndex(w=>w.id===b.dataset.id);if(i<0)return;const [r]=S.weights.splice(i,1);save();render();undo('Замер удалён',()=>S.weights.push(r))};
 
 /* data */
@@ -854,7 +902,7 @@ $('#accNmOk').onclick=async()=>{const n=$('#accNm').value.trim();try{await windo
 const ava=u=>u.photo?`<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">`:`<span class="ava">${esc((u.name||u.email||'?')[0].toUpperCase())}</span>`;
 function acctRender(){const u=me;
  $('#acct').innerHTML=u?ava(u)+'<span>'+esc(u.name||'Кабинет')+'</span>':'Войти';
- $('#accOut').style.display=u?'none':'';$('#accIn2').style.display=u?'':'none';if(!u)return;
+ $('#accOut').style.display=u?'none':'';$('#bk').style.display=u?'none':'';$('#accIn2').style.display=u?'':'none';if(!u)return;
  $('#accAva').innerHTML=ava(u);$('#accName').textContent=u.name||'Без имени';$('#accMail').textContent=u.email+' · вход: '+u.providers.map(p=>p==='google.com'?'Google':p==='password'?'почта и пароль':p).join(', ');
  $('#accSince').textContent=u.created?'В кабинете с '+new Date(u.created).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'';
  if(document.activeElement!==$('#accNm'))$('#accNm').value=u.name||'';
@@ -890,7 +938,7 @@ window.addEventListener('cloud-state',e=>{if(!me)return;const {data,first,fromCa
 
 render();
 try{const k='nosugar.whySeen';if((S.why||[]).length&&S.whyDaily!==false&&localStorage.getItem(k)!==today()){localStorage.setItem(k,today());setTimeout(()=>whyOpen(false),500)}}catch(e){}
-setInterval(()=>{if($('#todayLbl').textContent!==fmt(today()))render()},60000);
+setInterval(()=>{if($('#todayLbl').textContent!==fmt(today())||(new Date().getHours()>=18)!==lastEve){onbOpts();render()}},60000);
 setInterval(clock,1000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
