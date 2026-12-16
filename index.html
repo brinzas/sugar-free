@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Без сахара</title>
-<meta name="description" content="Трекер отказа от сахара: счётчик времени без сахара до секунды с рубежами и сэкономленными деньгами, ежедневное обещание, окно «Зачем я это делаю», этапы изменений в теле и настроении, личный кабинет со входом по почте или через Google и хранением данных на сервере, петля привычки, кнопка SOS, календарь, вес, значки, титулы и свои призы за этапы.">
+<meta name="description" content="Трекер отказа от сахара: счётчик времени без сахара до секунды с рубежами и историей попыток, ежедневное обещание, окно «Зачем я это делаю», этапы изменений в теле и настроении, личный кабинет со входом по почте или через Google и хранением данных на сервере, петля привычки, кнопка SOS, календарь, вес, значки, титулы и свои призы за этапы.">
 <meta name="theme-color" content="#2a1033">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -128,6 +128,14 @@ html{scroll-padding-top:72px}
 .cal .wd{text-align:center;font-size:13px;color:var(--mute);font-weight:700}
 .cal button{aspect-ratio:1;padding:0;min-height:40px;border-radius:12px;font-weight:700;position:relative}
 .cal button.c{background:var(--mint);border-color:var(--mint);color:#0c2a1e}
+.cal button.a{background:color-mix(in srgb,var(--mint) 35%,var(--card));border-color:color-mix(in srgb,var(--mint) 50%,var(--card))}
+.att{list-style:none;padding:0;margin:0}
+.att li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.att .an{font-weight:800;color:var(--mute)}
+.att li.cur .an{color:var(--mintd)}
+.att .bar{background:var(--line);height:10px;margin-top:4px}
+.att .bar i{background:var(--coral);opacity:.75}
+.att li.cur .bar i{background:var(--mint);opacity:1}
 .cal button.x{background:var(--coral);border-color:var(--coral);color:#fff}
 .cal button.st{box-shadow:inset 0 0 0 3px var(--plum)}
 :root .cal button.st{outline:2px dashed var(--mintd);outline-offset:-6px}
@@ -195,6 +203,16 @@ dialog::backdrop{background:rgba(20,6,24,.7)}
 .chips button{min-height:38px;padding:4px 12px;font-size:14px;border-radius:99px}
 .chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
 .fld{margin-bottom:12px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.acts button{display:flex;align-items:center;gap:10px;text-align:left;min-height:58px;font-size:15px;line-height:1.25}
+.acts button span{font-size:22px;flex:none}
+.acts button:hover{border-color:var(--mintd)}
+.acts button.plan{grid-column:1/-1;border:2px solid var(--mintd);background:color-mix(in srgb,var(--mint) 12%,var(--card))}
+.actnow{display:block;font-family:Unbounded;font-size:clamp(18px,4vw,22px);line-height:1.25;margin-top:2px}
+.lnkb{background:none;border:0;padding:0;min-height:36px;color:#7a2f86;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.trig{margin-top:8px;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px}
+.trig summary{cursor:pointer;font-weight:700;min-height:28px}
+.pend{width:100%;max-width:340px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);border-radius:18px;padding:12px 14px;display:grid;gap:8px}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .res button{border:0;color:#fff;font-size:16px;padding:12px}
 #ok{background:#0f8a5f}#ate{background:var(--coral)}
@@ -256,7 +274,7 @@ footer{font-size:14px;color:var(--mute)}
    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="22" height="22" rx="4" fill="#fff"/><path d="M7 15l6-6h22l-6 6z" fill="#e8dbe9"/><path d="M29 15l6-6v16l-6 6z" fill="#c9b5cc"/><path d="M4 36L36 4" stroke="#ff5146" stroke-width="4" stroke-linecap="round"/></svg>Без сахара<button id="acct" class="acct">Войти</button></div>
    <span id="rank">Ключ в кармане</span>
    <div id="onb" class="onb">
-    <div class="step">Шаг 1 из 3</div>
+    <div class="step">Шаг 1 из 2</div>
     <h1>Когда в последний раз было сладкое?</h1>
     <p>С этого момента пойдёт отсчёт твоей свободы.</p>
     <div class="onbq" id="onbq"></div>
@@ -270,8 +288,7 @@ footer{font-size:14px;color:var(--mute)}
     <div class="since"><span id="clkLbl"></span><button id="clkSet">Изменить</button></div>
     <div class="stats">
      <div><b id="clkRec">—</b><span>рекорд</span></div>
-     <div><b id="money">—</b><span>сэкономлено</span></div>
-     <div><b id="hours">—</b><span>времени сэкономлено</span></div>
+     <div id="totBox" style="display:none"><b id="tot">—</b><span>всего без сахара</span></div>
      <div><b id="wins">0</b><span>побед в SOS</span></div>
     </div>
     <a class="nudge" id="wNudge" href="#weight" style="display:none">Пора взвеситься? →</a>
@@ -280,6 +297,7 @@ footer{font-size:14px;color:var(--mute)}
   </div>
   <div class="sosbox">
    <button id="sos" aria-label="SOS: хочется сладкого">SOS<small>хочу сладкое</small></button>
+   <div class="pend" id="pend" style="display:none"><b>Как прошла тяга в <span id="pendT"></span>?</b><div class="today"><button id="pOk">Прошла</button><button id="pAte" class="slip">Было сладкое</button></div></div>
    <div class="s" style="opacity:.8">Сегодня, <span id="todayLbl"></span></div>
    <button class="pledge" id="pledge">Обещаю себе: сегодня без сахара</button>
    <div class="today" id="dayBox">
@@ -314,8 +332,10 @@ footer{font-size:14px;color:var(--mute)}
   </div>
   <div class="calhead"><button id="prev" aria-label="Предыдущий месяц">‹</button><b id="month"></b><button id="next" aria-label="Следующий месяц">›</button></div>
   <div class="cal" id="cal"></div>
-  <div class="legend"><span><i style="background:var(--mint)"></i>без сахара</span><span><i style="background:var(--coral)"></i>срыв</span><span><i style="border:2px dashed var(--mintd)"></i>старт</span></div>
-  <p class="s mute">Выбери вид отметки и нажми на день. Новая привычка в среднем закрепляется около 66 дней (Lally и др., 2009) — от 18 до 254 у разных людей.</p>
+  <div class="legend"><span><i style="background:var(--mint)"></i>без сахара</span><span><i style="background:color-mix(in srgb,var(--mint) 35%,transparent)"></i>чистый день попытки</span><span><i style="background:var(--coral)"></i>срыв</span><span><i style="border:2px dashed var(--mintd)"></i>старт</span></div>
+  <h3 style="margin-top:26px">Мои попытки</h3>
+  <ul class="att" id="att"></ul>
+  <p class="s mute">Дни внутри каждой попытки отмечаются в календаре сами (светло‑зелёные). Выбери вид отметки и нажми на день, чтобы поправить вручную. Новая привычка в среднем закрепляется около 66 дней (Lally и др., 2009) — от 18 до 254 у разных людей.</p>
  </div>
 </section>
 
@@ -420,7 +440,7 @@ footer{font-size:14px;color:var(--mute)}
 <section id="data" class="band">
  <div class="wrap">
   <h2>Настройки</h2>
-  <button id="setOpen" style="background:var(--plum);color:#fff;border-color:var(--plum)">Цель, траты и целевой вес</button>
+  <button id="setOpen" style="background:var(--plum);color:#fff;border-color:var(--plum)">Моя цель и целевой вес</button>
   <div id="bk">
    <h3 style="margin-top:24px">Резервная копия</h3>
    <p class="mute" style="max-width:62ch;margin-top:0">Без входа всё хранится только в этом браузере. Войди в кабинет, чтобы данные сохранялись на сервере, или сделай копию вручную.</p>
@@ -436,21 +456,25 @@ footer{font-size:14px;color:var(--mute)}
 </section>
 
 <dialog id="dlg" aria-labelledby="dlgT">
- <div class="mh"><h2 id="dlgT">Тяга пройдёт</h2><button id="close" aria-label="Закрыть">✕</button></div>
+ <div class="mh"><h2 id="dlgT">Тяга пройдёт</h2><button id="close" aria-label="Свернуть">✕</button></div>
  <div class="mb">
-  <div id="sosWhy"></div>
-  <div class="breath">
-   <div class="orb" id="timer">10:00</div>
-   <div>
-    <b>Подожди 10 минут и дыши медленно.</b>
-    <p class="s mute" style="margin:4px 0 0">Шар растёт — вдох, сжимается — выдох. Тяга накатывает волной и обычно спадает за 10–20 минут.</p>
-    <div class="swaps"><span>стакан воды</span><span>чай без сахара</span><span>горсть орехов</span><span>яйцо или сыр</span><span>прогулка 5 минут</span><span>почистить зубы</span><span>написать близким</span></div>
-   </div>
+  <div id="sA">
+   <div id="sosWhy"></div>
+   <h3 style="font-size:20px">Что сделаешь прямо сейчас?</h3>
+   <p class="s mute" style="margin-top:0">Тяга накатывает волной и спадает за 10–20 минут. Выбери одно действие и переживи волну.</p>
+   <div class="acts" id="acts"></div>
   </div>
-  <h3>Запиши петлю</h3>
-  <p class="s mute" style="margin-top:0">Время запишется само: <b id="nowLbl"></b></p>
-  <div id="qs"></div>
-  <div class="res"><button id="ok">Тяга побеждена</button><button id="ate">Было сладкое</button></div>
+  <div id="sB" style="display:none">
+   <div class="breath"><div class="orb" id="timer">10:00</div><div><div class="s mute">Сейчас</div><b id="actNow" class="actnow"></b><p class="s mute" style="margin:6px 0 0">Шар растёт — вдох, сжимается — выдох. Просто дождись конца таймера.</p></div></div>
+   <button id="actOther" class="lnkb">Выбрать другое действие</button>
+   <details class="trig"><summary>Записать, что запустило тягу <span class="mute">— по желанию</span></summary><p class="s mute">Время запишется само: <b id="nowLbl"></b></p><div id="qs"></div></details>
+   <button id="sHide" style="width:100%;margin-top:14px">Свернуть — спрошу потом, как прошло</button>
+  </div>
+  <div id="sC" style="display:none">
+   <h3 style="font-size:22px">Волна позади. Как ты сейчас?</h3>
+   <div class="res"><button id="ok">Тяга прошла</button><button id="ate">Было сладкое</button></div>
+   <button id="more" style="width:100%;margin-top:10px">Ещё тянет — ещё 10 минут</button>
+  </div>
  </div>
 </dialog>
 <dialog id="adlg" aria-labelledby="adT">
@@ -472,7 +496,7 @@ footer{font-size:14px;color:var(--mute)}
 <dialog id="wdlg" aria-labelledby="wdT">
  <div class="mh"><h2 id="wdT">Зачем я это делаю</h2><button id="wdClose" aria-label="Закрыть">✕</button></div>
  <div class="mb">
-  <div class="step" id="wStep" style="display:none;color:#7a2f86;margin:0 0 6px">Шаг 2 из 3</div>
+  <div class="step" id="wStep" style="display:none;color:#7a2f86;margin:0 0 6px">Шаг 2 из 2</div>
   <ul class="whyl" id="whyList"></ul>
   <div id="whyEdit">
    <label for="whyTx">Мои причины — каждая с новой строки</label>
@@ -497,14 +521,8 @@ footer{font-size:14px;color:var(--mute)}
  </div>
 </dialog>
 <dialog id="sdlg" aria-labelledby="sdT">
- <div class="mh"><h2 id="sdT">Цель и траты</h2><button id="sdClose" aria-label="Закрыть">✕</button></div>
+ <div class="mh"><h2 id="sdT">Моя цель</h2><button id="sdClose" aria-label="Закрыть">✕</button></div>
  <div class="mb">
-  <div class="step" id="sStep" style="display:none">Шаг 3 из 3</div>
-  <p class="s mute" style="margin-top:0">Это нужно, чтобы считать, сколько денег и времени уже сэкономлено. Можно заполнить потом.</p>
-  <div class="g2" style="gap:12px">
-   <div class="fld"><label for="spend">Трачу на сладкое в день, ₽</label><input type="number" id="spend" min="0" step="10" inputmode="decimal" placeholder="например, 250"></div>
-   <div class="fld"><label for="spendMin">Минут в день уходит на сладкое</label><input type="number" id="spendMin" min="0" step="5" inputmode="numeric" placeholder="например, 20"></div>
-  </div>
   <div class="fld"><label for="goal">Моя цель</label><textarea id="goal" rows="2" placeholder="Например: 90 дней без добавленного сахара"></textarea></div>
   <div class="fld"><label for="target">Целевой вес, кг (если важно)</label><input type="number" id="target" step="0.1" inputmode="decimal"></div>
   <button id="sdOk" style="width:100%;background:var(--plum);color:#fff;border-color:var(--plum)">Готово</button>
@@ -526,7 +544,7 @@ const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const fmt=s=>pd(s).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c};
 
-const blank=()=>({pledges:{},spend:'',spendMin:'',unit:0,why:[],whyDaily:true,start:'',goal:'',target:'',plan:{cue:'',nw:'',rew:''},prizes:{},days:{},weights:[],loops:[]});
+const blank=()=>({pledges:{},spend:'',spendMin:'',unit:0,why:[],whyDaily:true,start:'',goal:'',target:'',plan:{cue:'',nw:'',rew:''},prizes:{},days:{},weights:[],loops:[],attempts:[]});
 let S;
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=blank()}
 let me=null,cloudReady=false,pushT;
@@ -582,6 +600,7 @@ const medal=(txt,i)=>`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M26 4
 function render(){
  const c=calc(),t=today();
  $('#wins').textContent=c.wins;
+ {const p=S.pendingSos;$('#pend').style.display=p?'':'none';if(p)$('#pendT').textContent=new Date(p.ts).toLocaleString('ru-RU',dk(new Date(p.ts))===t?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
  onbRender();
  let ti=0;TITLES.forEach((x,i)=>{if(c.sd>=x[0])ti=i});
  $('#rank').textContent=TITLES[ti][1];
@@ -600,17 +619,26 @@ function render(){
  $('#pledge').style.display=lastT()&&!eve&&!marked?'':'none';
  const pl=!!(S.pledges||{})[t];$('#pledge').classList.toggle('on',pl);$('#pledge').textContent=pl?'Обещание на сегодня дано':'Обещаю себе: сегодня без сахара';
  // goal inputs (don't overwrite focused)
- [['#goal','goal'],['#target','target'],['#spend','spend'],['#spendMin','spendMin']].forEach(([s,k])=>{if(document.activeElement!==$(s))$(s).value=S[k]||''});
+ [['#goal','goal'],['#target','target']].forEach(([s,k])=>{if(document.activeElement!==$(s))$(s).value=S[k]||''});
  [['#pCue','cue'],['#pNew','nw'],['#pRew','rew']].forEach(([s,k])=>{if(document.activeElement!==$(s))$(s).value=S.plan[k]||''});
  const p=S.plan;
  $('#planTxt').innerHTML=`Когда <em>${esc(p.cue||'…')}</em>, я буду <em>${esc(p.nw||'…')}</em>, потому что это даёт мне <em>${esc(p.rew||'…')}</em>.`;
- cal();analysis();logList();clock();whyRender();stages();acctRender();
+ cal();attemptsRender();analysis();logList();clock();whyRender();stages();acctRender();
  // prizes
  const pe=$('#prizes');
  if(!pe.contains(document.activeElement))pe.innerHTML=MS.map(m=>`<div class="p ${c.bd>=m?'got':''}"><b>${m} ${plural(m,'день','дня','дней')}</b><input id="pz${m}" data-m="${m}" value="${esc(S.prizes[m]||'')}" placeholder="${c.bd>=m?'открыт!':'мой приз'}" aria-label="Приз за ${m} дней"></div>`).join('');
  $('#badges').innerHTML=BADGES.map((b,i)=>{const on=!!b[3](c);return`<div class="badge ${on?'':'off'}" title="${esc(b[2])}">${medal(b[1],i)}<b>${b[0]}</b><br><span class="mute">${b[2]}</span></div>`}).join('');
  weights(c);
 }
+
+/* attempts: full days inside each run count as clean */
+const runs=()=>{const L=lastT(),r=[...(S.attempts||[])];if(L)r.push({from:L,to:Date.now(),cur:1});return r};
+function autoClean(){const set=new Set();runs().forEach(({from,to})=>{let k=dk(new Date(from));if(pd(k).getTime()<from)k=addD(k,1);
+ for(let i=0;i<4000&&pd(addD(k,1)).getTime()<=to;i++){set.add(k);k=addD(k,1)}});return set}
+function attemptsRender(){const R=runs();const box=$('#att');
+ if(!(S.attempts||[]).length){box.innerHTML='<li class="mute" style="display:block">Здесь появится история: каждая попытка и сколько она длилась. После срыва счётчик начнётся заново, а чистые дни останутся здесь и в календаре.</li>';return}
+ const mx=Math.max(...R.map(a=>a.to-a.from),1),f=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+ box.innerHTML=R.map((a,i)=>({a,i})).reverse().map(({a,i})=>`<li class="${a.cur?'cur':''}"><span class="an">${a.cur?'Сейчас':'№'+(i+1)}</span><div><div class="ad">${f(a.from)} → ${a.cur?'идёт':f(a.to)} · <b>${a.to-a.from<6e4?'только началась':durTxt(a.to-a.from).replace(/ 0 мин$/,'')}</b></div><div class="bar"><i style="width:${Math.max(2,(a.to-a.from)/mx*100)}%"></i></div></div></li>`).join('')}
 
 /* calendar */
 let view=new Date();view.setDate(1);let mode='c';
@@ -620,8 +648,9 @@ function cal(){
  const first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
  let h=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<div class="wd">${d}</div>`).join('');
  for(let i=0;i<first;i++)h+='<div></div>';
+ const auto=autoClean();
  for(let d=1;d<=n;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),v=S.days[k];
-  h+=`<button data-k="${k}" class="${v==='c'?'c':v==='x'?'x':''} ${k===S.start?'st':''} ${k===t?'td':''} ${k>t?'out':''}" aria-label="${fmt(k)}${v==='c'?', без сахара':v==='x'?', срыв':''}">${d}</button>`}
+  h+=`<button data-k="${k}" class="${v==='c'?'c':v==='x'?'x':auto.has(k)?'a':''} ${k===S.start?'st':''} ${k===t?'td':''} ${k>t?'out':''}" aria-label="${fmt(k)}${v==='c'||(!v&&auto.has(k))?', без сахара':v==='x'?', срыв':''}">${d}</button>`}
  $('#cal').innerHTML=h;
 }
 $('#cal').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
@@ -658,20 +687,19 @@ function clock(){const L=lastT();
  $('#big').firstChild.textContent=ns;$('#bigu').textContent=plural(n,...u[1]);
  $('#big').style.fontSize=(ns.length<=2?72:ns.length<=3?62:ns.length<=5?46:34)+'px';
  $('#clk').textContent=brk(L);
- $('#clkLbl').textContent='с '+new Date(L).toLocaleString('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ const na=(S.attempts||[]).length;$('#clkLbl').textContent=(na?'Попытка '+(na+1)+' · ':'')+'с '+new Date(L).toLocaleString('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
  const hrs=ms/36e5,ni=MILES.findIndex(m=>m[0]>hrs),nx=MILES[ni<0?MILES.length-1:ni],pv=ni>0?MILES[ni-1][0]:0;
  const pct=ni<0?1:Math.min(1,(hrs-pv)/(nx[0]-pv));$('#ringP').style.strokeDashoffset=String(100-pct*100);
  $('#mile').innerHTML=ni<0?'<b>Все рубежи пройдены!</b>':`До рубежа <b>«${nx[1]}»</b> — ${durTxt(nx[0]*36e5-ms)}`;
- const best=Math.max(S.bestMs||0,ms);$('#clkRec').textContent=durTxt(best).replace(/ 0 мин$/,'');
+ const best=Math.max(S.bestMs||0,ms);
+ $('#totBox').style.display=na?'':'none';if(na){const tm=(S.attempts||[]).reduce((a,x)=>a+(x.to-x.from),0)+ms;$('#tot').textContent=tm>=864e5?Math.floor(tm/864e5)+' '+plural(Math.floor(tm/864e5),'день','дня','дней'):durTxt(tm)}$('#clkRec').textContent=durTxt(best).replace(/ 0 мин$/,'');
  const days=ms/864e5;
- if(S.spend)$('#money').textContent=money(days*S.spend);else if(!$('#money .lnk'))$('#money').innerHTML='<button class="lnk" data-set>указать</button>';
- if(S.spendMin)$('#hours').textContent=Math.floor(days*S.spendMin/60)+' ч '+Math.floor(days*S.spendMin%60)+' мин';else if(!$('#hours .lnk'))$('#hours').innerHTML='<button class="lnk" data-set>указать</button>';
  const got=MILES.filter(m=>m[0]<=hrs).length,mk=`${got}|${ni}|${L}`;if(mk!==milesKey){milesKey=mk;
  $('#miles').innerHTML=(got?`<li class="got"><b>Пройдено: ${got}</b>последний — ${MILES[got-1][1]}</li>`:'')+MILES.slice(got,got+5).map((m,i)=>`<li class="${i===0?'nx':''}"><b>${m[1]}</b>${new Date(L+m[0]*36e5).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'})}</li>`).join('')}
  const sd=Math.floor(days);if(lastSd>=0&&sd!==lastSd){lastSd=sd;render();return}lastSd=sd}
 setInterval(stages,60000);
 $('#big').onclick=()=>{S.unit=((S.unit||0)+1)%UNITS.length;save();clock()};
-const reset=ts=>{const L=lastT();if(L&&ts>L)S.bestMs=Math.max(S.bestMs||0,ts-L);S.lastTs=ts};
+const reset=ts=>{const L=lastT();if(L&&ts>L){S.bestMs=Math.max(S.bestMs||0,ts-L);(S.attempts=S.attempts||[]).push({from:L,to:ts})}S.lastTs=ts};
 
 /* stages: body, mood, life */
 const STAGES=[
@@ -754,7 +782,7 @@ $('#tdOk').onclick=()=>{const v=$('#tdAt').value;if(!v)return;const[dd,tt]=v.spl
  else{S.lastTs=ts;if(!S.start||k<S.start)S.start=k;toast('Время отсчёта изменено')}
  save();tdlg.close();render()};
 
-/* onboarding: 1) when 2) why 3) spend */
+/* onboarding: 1) when 2) why */
 let onb=0,lastEve=null;
 function onbRender(){const on=!lastT();$('#onb').style.display=on?'':'none';$('#run').style.display=on?'none':'';$('#sos').parentElement.style.justifyContent=on?'flex-start':''}
 function onbOpts(){const now=new Date(),h=now.getHours(),o=[['Только что',now.getTime()],['Час назад',now.getTime()-36e5]];
@@ -766,13 +794,12 @@ onbOpts();
 $('#onbq').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pick){askTime('start');return}startAt(+b.dataset.ts)};
 function startAt(ts){const first=!lastT();S.start=dk(new Date(ts));S.lastTs=ts;save();render();
  if(first&&!(S.why||[]).length){onb=2;toast('Старт! Отсчёт пошёл.');setTimeout(()=>whyOpen(true),400)}
- else if(first&&!S.spend){onb=3;openSet()}
  else toast('Старт! Отсчёт идёт с '+new Date(ts).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}
-wdlg.addEventListener('close',()=>{if(onb===2){if(S.spend){onb=0;toast('Готово! Свобода уже считается.')}else{onb=3;setTimeout(openSet,250)}}});
+wdlg.addEventListener('close',()=>{if(onb===2){onb=0;toast('Готово! Свобода уже считается.')}});
 const sdlg=$('#sdlg');
-function openSet(){$('#sStep').style.display=onb===3?'':'none';$('#sdOk').textContent=onb===3?'Готово, поехали':'Готово';if(!sdlg.open)sdlg.showModal()}
+function openSet(){if(!sdlg.open)sdlg.showModal()}
 $('#sdOk').onclick=$('#sdClose').onclick=()=>sdlg.close();
-sdlg.addEventListener('close',()=>{render();if(onb===3){onb=0;toast('Готово! Свобода уже считается.')}});
+sdlg.addEventListener('close',render);
 $('#setOpen').onclick=()=>openSet();
 $('#hero').addEventListener('click',e=>{if(e.target.closest('[data-set]'))openSet()});
 
@@ -780,8 +807,6 @@ $('#hero').addEventListener('click',e=>{if(e.target.closest('[data-set]'))openSe
 $('#goal').oninput=e=>{S.goal=e.target.value;save()};
 $('#goal').onchange=render;
 $('#target').onchange=e=>{S.target=e.target.value;save();render()};
-$('#spend').oninput=e=>{S.spend=e.target.value;save();clock()};
-$('#spendMin').oninput=e=>{S.spendMin=e.target.value;save();clock()};
 $('#pledge').onclick=()=>{const t=today();S.pledges=S.pledges||{};if(S.pledges[t])delete S.pledges[t];else{S.pledges[t]=Date.now();toast('Обещание дано. Только сегодня — ты справишься.')}save();render()};
 [['#pCue','cue'],['#pNew','nw'],['#pRew','rew']].forEach(([s,k])=>{$(s).oninput=e=>{S.plan[k]=e.target.value;save();const p=S.plan;$('#planTxt').innerHTML=`Когда <em>${esc(p.cue||'…')}</em>, я буду <em>${esc(p.nw||'…')}</em>, потому что это даёт мне <em>${esc(p.rew||'…')}</em>.`};$(s).onchange=render});
 $('#prizes').addEventListener('input',e=>{const m=e.target.dataset.m;if(!m)return;S.prizes[m]=e.target.value;save()});
@@ -801,7 +826,7 @@ function logList(){
  const L=[...S.loops].sort((a,b)=>b.ts-a.ts).slice(0,30);
  $('#log').innerHTML=L.length?L.map(l=>{const d=new Date(l.ts);
   const bits=[l.place,l.emo,l.who,l.before&&'после: '+l.before].filter(Boolean).map(esc).join(' · ');
-  return`<li><span class="tag ${l.res==='ok'?'ok':'no'}">${l.res==='ok'?'победа':'было сладкое'}</span><div><b>${d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}, ${pad(d.getHours())}:${pad(d.getMinutes())}</b> — ${bits||'без деталей'}${l.want?'<br>хотелось: '+esc(l.want):''}${l.need?' · нужно: '+esc(l.need):''}</div><button data-id="${esc(l.id)}" aria-label="Удалить запись">Удалить</button></li>`}).join('')
+  return`<li><span class="tag ${l.res==='ok'?'ok':'no'}">${l.res==='ok'?'победа':'было сладкое'}</span><div><b>${d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}, ${pad(d.getHours())}:${pad(d.getMinutes())}</b> — ${bits||'без деталей'}${l.want?'<br>хотелось: '+esc(l.want):''}${l.need?' · нужно: '+esc(l.need):''}${l.act?'<br>действие: '+esc(l.act):''}</div><button data-id="${esc(l.id)}" aria-label="Удалить запись">Удалить</button></li>`}).join('')
   :'<li class="mute">Записей пока нет.</li>';
 }
 $('#log').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const i=S.loops.findIndex(l=>l.id===b.dataset.id);if(i<0)return;const [r]=S.loops.splice(i,1);save();render();undo('Запись удалена',()=>{S.loops.push(r)})};
@@ -812,20 +837,32 @@ $('#qs').innerHTML=Q.map(([k,t,o])=>`<div class="fld"><label for="q_${k}">${t}</
 $('#qs').onclick=e=>{const b=e.target.closest('.chips button');if(!b)return;const box=b.parentElement,k=box.dataset.k,inp=$('#q_'+k);
  b.classList.toggle('on');const opts=[...box.children].map(x=>x.textContent),sel=[...box.children].filter(x=>x.classList.contains('on')).map(x=>x.textContent);
  const own=inp.value.split(/\s*,\s*/).filter(x=>x&&!opts.includes(x));inp.value=[...sel,...own].join(', ')};
+const ACTS=[['💧','Выпить стакан воды'],['🚶','Выйти на 5 минут'],['🍵','Чай без сахара'],['🥜','Орехи, сыр или яйцо'],['🪥','Почистить зубы'],['💬','Написать близкому'],['🌬️','Просто подышать']];
+let sAct='',sTs=0,sDone=false,tOn=false;
+const sStep=x=>{['A','B','C'].forEach(k=>$('#s'+k).style.display=k===x?'':'none');$('#dlgT').textContent=x==='C'?'Как ты?':'Тяга пройдёт'};
+function actsRender(){const pl=(S.plan?.nw||'').trim();
+ $('#acts').innerHTML=(pl?`<button class="plan" data-a="${esc(pl)}"><span>⭐</span>Мой план: ${esc(pl)}</button>`:'')+ACTS.map(([i,t])=>`<button data-a="${t}"><span>${i}</span>${t}</button>`).join('')}
+function startTimer(){if(tOn)return;tOn=true;let left=600;const show=()=>{$('#timer').textContent=Math.floor(left/60)+':'+pad(left%60)};show();clearInterval(tick);
+ tick=setInterval(()=>{left--;if(left<=0){clearInterval(tick);tOn=false;sStep('C');return}show()},1000)}
+$('#acts').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;sAct=b.dataset.a;$('#actNow').textContent=sAct;sStep('B');startTimer()};
+$('#actOther').onclick=()=>sStep('A');
+$('#more').onclick=()=>{tOn=false;sStep('A')};
+const fields=()=>{const f={};Q.forEach(([k])=>{const v=$('#q_'+k).value.trim();if(v)f[k]=v});return f};
 $('#sos').onclick=()=>{
- Q.forEach(([k])=>{$('#q_'+k).value='';});document.querySelectorAll('.chips .on').forEach(x=>x.classList.remove('on'));
+ Q.forEach(([k])=>{$('#q_'+k).value='';});document.querySelectorAll('.chips .on').forEach(x=>x.classList.remove('on'));$('.trig').open=false;
  const now=new Date();$('#nowLbl').textContent=part(now.getHours()).toLowerCase()+', '+pad(now.getHours())+':'+pad(now.getMinutes());
- let left=600;const show=()=>{$('#timer').textContent=Math.floor(left/60)+':'+pad(left%60)};show();clearInterval(tick);
- tick=setInterval(()=>{left--;if(left<=0){clearInterval(tick);$('#timer').textContent='Готово';return}show()},1000);
- dlg.showModal();
-};
-const closeD=()=>{clearInterval(tick);dlg.close()};
-$('#close').onclick=closeD;
-dlg.addEventListener('close',()=>clearInterval(tick));
-const rec=res=>{const l={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),res};Q.forEach(([k])=>{const v=$('#q_'+k).value.trim();if(v)l[k]=v});
- S.loops.push(l);if(!S.start)S.start=today();if(res==='ate'){S.days[today()]='x';reset(l.ts)}save();closeD();render();
- toast(res==='ok'?'Победа! Тяга отступила.':'Записано, отсчёт начат заново. Рекорд сохранён, а свой сигнал ты теперь знаешь — это и есть прогресс.')};
+ sAct='';sTs=Date.now();sDone=false;tOn=false;clearInterval(tick);actsRender();sStep('A');dlg.showModal()};
+const closeD=()=>dlg.close();
+$('#close').onclick=$('#sHide').onclick=closeD;
+dlg.addEventListener('close',()=>{clearInterval(tick);tOn=false;
+ if(!sDone&&sAct){S.pendingSos={ts:sTs,act:sAct,f:fields()};save();render();toast('Хорошо. Позже спрошу, как прошло.')}});
+const addLoop=(res,ts,act,f)=>{const l=Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts,res},f||{});if(act)l.act=act;S.loops.push(l);
+ if(!S.start)S.start=today();if(res==='ate'){S.days[dk(new Date(ts))]='x';reset(ts)}
+ toast(res==='ok'?'Победа! Тяга отступила'+(act?' — «'+act+'» сработало.':'.'):'Записано, счётчик начат заново. Чистые дни остались в истории попыток, а свой сигнал ты теперь знаешь.')};
+const rec=res=>{sDone=true;addLoop(res,res==='ate'?Date.now():sTs,sAct,fields());delete S.pendingSos;save();dlg.close();render()};
 $('#ok').onclick=()=>rec('ok');$('#ate').onclick=()=>rec('ate');
+const pendRes=res=>{const p=S.pendingSos;if(!p)return;delete S.pendingSos;addLoop(res,p.ts,p.act,p.f);save();render()};
+$('#pOk').onclick=()=>pendRes('ok');$('#pAte').onclick=()=>pendRes('ate');
 
 /* weight */
 function weights(c){
@@ -916,7 +953,7 @@ function merge(loc,rem){const r=Object.assign(blank(),loc,rem);
  r.days=Object.assign({},loc.days,rem.days);r.prizes=Object.assign({},loc.prizes,rem.prizes);r.pledges=Object.assign({},loc.pledges,rem.pledges);
  r.plan={cue:rem.plan?.cue||loc.plan?.cue||'',nw:rem.plan?.nw||loc.plan?.nw||'',rew:rem.plan?.rew||loc.plan?.rew||''};
  r.loops=byId(loc.loops,rem.loops);r.weights=byId(loc.weights,rem.weights);r.why=(rem.why||[]).length?rem.why:(loc.why||[]);
- r.bestMs=Math.max(loc.bestMs||0,rem.bestMs||0);return r}
+ r.bestMs=Math.max(loc.bestMs||0,rem.bestMs||0);{const m={};[...(loc.attempts||[]),...(rem.attempts||[])].forEach(a=>m[a.from]=a);r.attempts=Object.values(m).sort((a,b)=>a.from-b.from)}return r}
 let cloudOff='';
 window.addEventListener('cloud-off',e=>{cloudOff=e.detail.reason==='no-config'?'Личный кабинет ещё не подключён к серверу':'Сервер входа недоступен — проверь интернет';$('#accOff').style.display='';$('#accOff').textContent=cloudOff});
 window.addEventListener('cloud-error',e=>{const t=errTxt(e.detail);if(adlg.open)aErr(t);else toast(t,null,6000);syncState('bad')});
