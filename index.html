@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Без сахара</title>
-<meta name="description" content="Трекер отказа от сахара: счётчик времени без сахара до секунды с рубежами и сэкономленными деньгами, ежедневное обещание, окно «Зачем я это делаю», этапы изменений в теле и настроении, петля привычки, кнопка SOS, календарь, вес, значки, титулы и свои призы за этапы.">
+<meta name="description" content="Трекер отказа от сахара: счётчик времени без сахара до секунды с рубежами и сэкономленными деньгами, ежедневное обещание, окно «Зачем я это делаю», этапы изменений в теле и настроении, личный кабинет со входом по почте или через Google и хранением данных на сервере, петля привычки, кнопка SOS, календарь, вес, значки, титулы и свои призы за этапы.">
 <meta name="theme-color" content="#2a1033">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -66,6 +66,30 @@ small,.s{font-size:14px}
 .stg.done{opacity:.6}
 .stg .flag{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font-size:13px;font-weight:800;margin-bottom:6px}
 .stg.done .flag{background:var(--mint);color:#0c2a1e}
+.acct{margin-left:auto;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3);font-family:Manrope;font-size:15px;display:flex;align-items:center;gap:8px;max-width:60%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.acct img,.ava{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+.ava{display:inline-grid;place-items:center;background:var(--mint);color:#0c2a1e;font-weight:800;font-size:14px}
+#adlg .mh{background:var(--plum)}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1}
+.tabs button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0}
+.gbtn svg{width:20px;height:20px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin:12px 0}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.links button{background:none;border:0;padding:0;min-height:36px;color:#7a2f86;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.err{color:var(--coral);font-weight:700;font-size:14px;min-height:20px;margin:6px 0}
+.prof{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.prof .ava,.prof img{width:64px;height:64px;font-size:26px}
+.prof h3{margin:0 0 4px;font-size:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}
+.kpis div{background:var(--plum2);border-radius:16px;padding:12px 14px}
+.kpis b{font-family:Unbounded;font-size:22px;display:block}
+.kpis span{font-size:14px;color:var(--mute)}
+.sync{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.sync i{width:10px;height:10px;border-radius:50%;background:var(--mute);display:inline-block}
+.sync.ok i{background:var(--mint)}.sync.bad i{background:var(--coral)}
 .miles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .miles li{border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px}
 .miles li b{display:block;font-size:15px}
@@ -206,7 +230,7 @@ footer{font-size:14px;color:var(--mute)}
 <header id="hero" class="band">
  <div class="wrap">
   <div>
-   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="22" height="22" rx="4" fill="#fff"/><path d="M7 15l6-6h22l-6 6z" fill="#e8dbe9"/><path d="M29 15l6-6v16l-6 6z" fill="#c9b5cc"/><path d="M4 36L36 4" stroke="#ff5146" stroke-width="4" stroke-linecap="round"/></svg>Без сахара</div>
+   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="22" height="22" rx="4" fill="#fff"/><path d="M7 15l6-6h22l-6 6z" fill="#e8dbe9"/><path d="M29 15l6-6v16l-6 6z" fill="#c9b5cc"/><path d="M4 36L36 4" stroke="#ff5146" stroke-width="4" stroke-linecap="round"/></svg>Без сахара<button id="acct" class="acct">Войти</button></div>
    <span id="rank">Ключ в кармане</span>
    <div class="lbl0">Без сахара уже</div>
    <button id="big" title="Нажми, чтобы сменить единицы">0<span id="bigu">дней</span></button>
@@ -237,7 +261,7 @@ footer{font-size:14px;color:var(--mute)}
 </header>
 
 <nav class="scroll" aria-label="Разделы">
- <a href="#body">Что происходит</a><a href="#calendar">Календарь</a><a href="#loop">Петля привычки</a><a href="#rewards">Награды</a><a href="#weight">Вес</a><a href="#data">Данные</a>
+ <a href="#body">Что происходит</a><a href="#calendar">Календарь</a><a href="#loop">Петля привычки</a><a href="#rewards">Награды</a><a href="#weight">Вес</a><a href="#account">Кабинет</a><a href="#data">Данные</a>
 </nav>
 
 <section id="body" class="band alt">
@@ -349,10 +373,39 @@ footer{font-size:14px;color:var(--mute)}
  </div>
 </section>
 
+<section id="account" class="band alt">
+ <div class="wrap">
+  <h2>Личный кабинет</h2>
+  <div id="accOut">
+   <p style="max-width:62ch;margin-top:0">Войди, чтобы данные хранились на сервере: они не потеряются при смене телефона и будут одинаковыми на всех устройствах. Всё, что уже записано на этом устройстве, перенесётся в кабинет.</p>
+   <button id="accIn" style="background:var(--plum);color:#fff;border-color:var(--plum)">Войти или зарегистрироваться</button>
+   <p class="s mute" id="accOff" style="display:none"></p>
+  </div>
+  <div id="accIn2" style="display:none">
+   <div class="card">
+    <div class="prof"><span id="accAva"></span><div><h3 id="accName"></h3><div class="mute s" id="accMail"></div><div class="mute s" id="accSince"></div></div></div>
+    <div class="kpis" id="accKpi"></div>
+    <div class="sync" id="sync"><i></i><span>Синхронизация…</span></div>
+    <div class="g2" style="gap:12px;margin-top:14px">
+     <div class="fld"><label for="accNm">Имя в кабинете</label><div style="display:flex;gap:8px"><input id="accNm" autocomplete="nickname"><button id="accNmOk">Сохранить</button></div></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+     <button id="accOut2">Выйти</button>
+     <button id="accDel" style="color:var(--coral)">Удалить аккаунт и данные</button>
+    </div>
+    <div id="accDelBox" style="display:none;margin-top:12px" class="card">
+     <b>Удалить аккаунт и все данные с сервера?</b> Это нельзя отменить.
+     <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button id="accDelYes" style="background:var(--coral);color:#fff;border-color:var(--coral)">Да, удалить навсегда</button><button id="accDelNo">Отмена</button></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section id="data" class="band">
  <div class="wrap">
   <h2>Данные</h2>
-  <p class="mute" style="max-width:62ch">Всё хранится только в этом браузере на этом устройстве. Чтобы перенести на другой телефон или сделать резервную копию — скопируй данные и вставь их на другом устройстве.</p>
+  <p class="mute" style="max-width:62ch">Без входа всё хранится только в этом браузере. После входа в кабинет данные сохраняются на сервере. Резервную копию можно сделать в любом случае.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
    <button id="exp">Скопировать резервную копию</button>
    <button id="imp">Вставить из копии</button>
@@ -379,6 +432,22 @@ footer{font-size:14px;color:var(--mute)}
   <p class="s mute" style="margin-top:0">Время запишется само: <b id="nowLbl"></b></p>
   <div id="qs"></div>
   <div class="res"><button id="ok">Тяга побеждена</button><button id="ate">Было сладкое</button></div>
+ </div>
+</dialog>
+<dialog id="adlg" aria-labelledby="adT">
+ <div class="mh"><h2 id="adT">Вход в кабинет</h2><button id="adClose" aria-label="Закрыть">✕</button></div>
+ <div class="mb">
+  <button class="gbtn" id="aGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Войти через Google</button>
+  <div class="or">или по почте</div>
+  <div class="tabs" id="aTabs"><button data-t="in" class="on">Вход</button><button data-t="up">Регистрация</button></div>
+  <form id="aForm">
+   <div class="fld" id="aNameF" style="display:none"><label for="aName">Как к тебе обращаться</label><input id="aName" autocomplete="nickname"></div>
+   <div class="fld"><label for="aMail">Почта</label><input id="aMail" type="email" autocomplete="email" required></div>
+   <div class="fld"><label for="aPass">Пароль</label><input id="aPass" type="password" autocomplete="current-password" minlength="6"></div>
+   <div class="err" id="aErr" role="alert"></div>
+   <button type="submit" id="aGo" style="width:100%;background:var(--plum);color:#fff;border-color:var(--plum)">Войти</button>
+  </form>
+  <div class="links"><button id="aLink" type="button">Прислать ссылку для входа без пароля</button><button id="aForgot" type="button">Забыли пароль?</button></div>
  </div>
 </dialog>
 <dialog id="wdlg" aria-labelledby="wdT">
@@ -426,7 +495,11 @@ const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===
 const blank=()=>({pledges:{},spend:'',spendMin:'',unit:0,why:[],whyDaily:true,start:'',goal:'',target:'',plan:{cue:'',nw:'',rew:''},prizes:{},days:{},weights:[],loops:[]});
 let S;
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=blank()}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let me=null,cloudReady=false,pushT;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(me&&cloudReady&&window.cloud){clearTimeout(pushT);syncState('wait');pushT=setTimeout(()=>window.cloud.push(S).catch(e=>{syncState('bad');console.error(e)}),800)}};
+function syncState(st,at){const el=document.querySelector('#sync');if(!el)return;el.className='sync '+(st==='ok'?'ok':st==='bad'?'bad':'');
+ el.querySelector('span').textContent=st==='ok'?'Сохранено на сервере'+(at?' в '+new Date(at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''):st==='bad'?'Нет связи с сервером — данные сохранены на устройстве и отправятся позже':'Сохраняю…'}
 
 const MS=[3,7,14,21,30,66,90,180,365];
 const TITLES=[[0,'Ключ в кармане'],[1,'Первый глоток свободы'],[3,'Побег из конфетницы'],[7,'Вольный ветер'],[14,'Сахар? Не, не слышали'],[21,'Пряник больше не командует'],[30,'Свобода со вкусом'],[66,'Тяга на поводке'],[90,'Свободный полёт'],[180,'Без сахара и без цепей'],[365,'Год свободы']];
@@ -503,7 +576,7 @@ function render(){
  [['#pCue','cue'],['#pNew','nw'],['#pRew','rew']].forEach(([s,k])=>{if(document.activeElement!==$(s))$(s).value=S.plan[k]||''});
  const p=S.plan;
  $('#planTxt').innerHTML=`Когда <em>${esc(p.cue||'…')}</em>, я буду <em>${esc(p.nw||'…')}</em>, потому что это даёт мне <em>${esc(p.rew||'…')}</em>.`;
- cal();analysis();logList();clock();whyRender();stages();
+ cal();analysis();logList();clock();whyRender();stages();acctRender();
  // xp
  const lvl=Math.floor(c.xp/100)+1;$('#xp').textContent=c.xp;$('#lvl').textContent=lvl;$('#xpBar').style.width=(c.xp%100)+'%';
  // prizes
@@ -752,6 +825,69 @@ function toast(m,act,ms=3500){const t=$('#toast');t.innerHTML='';const s=documen
  t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',ms)}
 function undo(m,f,ms=6000){toast(m,f,ms)}
 
+/* account */
+const adlg=$('#adlg');let aTab='in';
+const ERR={'auth/invalid-email':'Неверный формат почты','auth/missing-password':'Введи пароль','auth/weak-password':'Пароль слишком короткий — нужно не меньше 6 символов','auth/email-already-in-use':'Эта почта уже зарегистрирована — попробуй войти','auth/invalid-credential':'Неверная почта или пароль','auth/wrong-password':'Неверная почта или пароль','auth/user-not-found':'Такой почты нет — зарегистрируйся','auth/too-many-requests':'Слишком много попыток, попробуй чуть позже','auth/popup-closed-by-user':'Окно входа закрыто','auth/network-request-failed':'Нет интернета','auth/requires-recent-login':'Для этого войди заново и повтори','auth/unauthorized-domain':'Этот адрес сайта не разрешён в настройках Firebase','auth/operation-not-allowed':'Этот способ входа ещё не включён','permission-denied':'Нет доступа к данным'};
+const errTxt=e=>ERR[e?.code]||('Ошибка: '+(e?.code||e?.message||e));
+const aErr=t=>{$('#aErr').textContent=t||''};
+function setTab(t){aTab=t;[...$('#aTabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#aNameF').style.display=t==='up'?'':'none';
+ $('#aGo').textContent=t==='up'?'Зарегистрироваться':'Войти';$('#aPass').autocomplete=t==='up'?'new-password':'current-password';aErr()}
+$('#aTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
+const openAuth=()=>{if(!window.cloud){toast(cloudOff||'Вход загружается, попробуй через пару секунд');return}aErr();adlg.showModal()};
+$('#acct').onclick=()=>me?$('#account').scrollIntoView({behavior:'smooth'}):openAuth();
+$('#accIn').onclick=openAuth;
+$('#adClose').onclick=()=>adlg.close();
+const busy=(on)=>{adlg.querySelectorAll('button').forEach(b=>b.disabled=on)};
+const act=async(f,ok)=>{aErr();busy(true);try{await f();if(ok)ok()}catch(e){aErr(errTxt(e))}finally{busy(false)}};
+$('#aForm').onsubmit=e=>{e.preventDefault();const m=$('#aMail').value.trim(),p=$('#aPass').value;if(!p){aErr('Введи пароль');return}
+ act(()=>aTab==='up'?window.cloud.signUp(m,p,$('#aName').value.trim()):window.cloud.signIn(m,p),()=>adlg.close())};
+$('#aGoogle').onclick=()=>act(()=>window.cloud.google(),()=>{if(me)adlg.close()});
+$('#aLink').onclick=()=>{const m=$('#aMail').value.trim();if(!m){aErr('Сначала впиши почту');$('#aMail').focus();return}
+ act(()=>window.cloud.sendLink(m),()=>{adlg.close();toast('Письмо со ссылкой отправлено на '+m+'. Открой его на этом устройстве.',null,7000)})};
+$('#aForgot').onclick=()=>{const m=$('#aMail').value.trim();if(!m){aErr('Сначала впиши почту');$('#aMail').focus();return}
+ act(()=>window.cloud.reset(m),()=>{aErr();toast('Письмо для смены пароля отправлено на '+m,null,6000)})};
+$('#accOut2').onclick=async()=>{await window.cloud?.signOut()};
+$('#accDel').onclick=()=>{$('#accDelBox').style.display=''};
+$('#accDelNo').onclick=()=>{$('#accDelBox').style.display='none'};
+$('#accDelYes').onclick=async()=>{try{cloudReady=false;await window.cloud.removeAll();toast('Аккаунт и данные удалены')}catch(e){cloudReady=true;toast(errTxt(e),null,6000)}};
+$('#accNmOk').onclick=async()=>{const n=$('#accNm').value.trim();try{await window.cloud.rename(n);save();toast('Имя сохранено')}catch(e){toast(errTxt(e))}};
+const ava=u=>u.photo?`<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">`:`<span class="ava">${esc((u.name||u.email||'?')[0].toUpperCase())}</span>`;
+function acctRender(){const u=me;
+ $('#acct').innerHTML=u?ava(u)+'<span>'+esc(u.name||'Кабинет')+'</span>':'Войти';
+ $('#accOut').style.display=u?'none':'';$('#accIn2').style.display=u?'':'none';if(!u)return;
+ $('#accAva').innerHTML=ava(u);$('#accName').textContent=u.name||'Без имени';$('#accMail').textContent=u.email+' · вход: '+u.providers.map(p=>p==='google.com'?'Google':p==='password'?'почта и пароль':p).join(', ');
+ $('#accSince').textContent=u.created?'В кабинете с '+new Date(u.created).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'';
+ if(document.activeElement!==$('#accNm'))$('#accNm').value=u.name||'';
+ const c=calc(),L=lastT();
+ $('#accKpi').innerHTML=[[L?durTxt(Date.now()-L):'—','без сахара сейчас'],[durTxt(Math.max(S.bestMs||0,L?Date.now()-L:0)),'рекорд'],[c.clean,'дней отмечено'],[c.wins,'побед в SOS'],[S.loops.length,'записей петли'],[c.ws.length?c.ws[c.ws.length-1].kg.toFixed(1)+' кг':'—','вес сейчас']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('')}
+const hasData=x=>x&&(x.start||x.lastTs||Object.keys(x.days||{}).length||(x.loops||[]).length||(x.weights||[]).length||(x.why||[]).length||x.goal);
+const byId=(a,b)=>{const m={};[...(a||[]),...(b||[])].forEach(x=>m[x.id]=x);return Object.values(m)};
+function merge(loc,rem){const r=Object.assign(blank(),loc,rem);
+ ['goal','target','spend','spendMin','start'].forEach(k=>{if(!rem[k]&&loc[k])r[k]=loc[k]});
+ if(!rem.lastTs&&loc.lastTs)r.lastTs=loc.lastTs;
+ r.days=Object.assign({},loc.days,rem.days);r.prizes=Object.assign({},loc.prizes,rem.prizes);r.pledges=Object.assign({},loc.pledges,rem.pledges);
+ r.plan={cue:rem.plan?.cue||loc.plan?.cue||'',nw:rem.plan?.nw||loc.plan?.nw||'',rew:rem.plan?.rew||loc.plan?.rew||''};
+ r.loops=byId(loc.loops,rem.loops);r.weights=byId(loc.weights,rem.weights);r.why=(rem.why||[]).length?rem.why:(loc.why||[]);
+ r.bestMs=Math.max(loc.bestMs||0,rem.bestMs||0);return r}
+let cloudOff='';
+window.addEventListener('cloud-off',e=>{cloudOff=e.detail.reason==='no-config'?'Личный кабинет ещё не подключён к серверу':'Сервер входа недоступен — проверь интернет';$('#accOff').style.display='';$('#accOff').textContent=cloudOff});
+window.addEventListener('cloud-error',e=>{const t=errTxt(e.detail);if(adlg.open)aErr(t);else toast(t,null,6000);syncState('bad')});
+window.addEventListener('cloud-msg',e=>toast(e.detail.text));
+window.addEventListener('cloud-saved',e=>syncState('ok',e.detail.at));
+window.addEventListener('cloud-user',e=>{const u=e.detail.user,was=me;me=u;
+ if(!u){cloudReady=false;if(was){S=blank();try{localStorage.removeItem(KEY);localStorage.removeItem('nosugar.uid')}catch(x){}render();toast('Выход из кабинета выполнен. Данные остались на сервере.')}acctRender();return}
+ if(adlg.open)adlg.close();acctRender();syncState('wait')});
+window.addEventListener('cloud-state',e=>{if(!me)return;const {data,first,fromCache}=e.detail;
+ if(first&&fromCache&&!data)return;
+ let owner='';try{owner=localStorage.getItem('nosugar.uid')||''}catch(x){}
+ if(!cloudReady){
+  cloudReady=true;try{localStorage.setItem('nosugar.uid',me.uid)}catch(x){}
+  if(!data){save();toast(hasData(S)?'Данные с этого устройства сохранены в кабинете':'Кабинет создан. Всё будет сохраняться на сервере.');}
+  else if(hasData(S)&&owner!==me.uid){S=merge(S,data);save();toast('Данные с этого устройства объединены с кабинетом')}
+  else{S=Object.assign(blank(),data);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}syncState('ok');toast('С возвращением'+(me.name?', '+me.name:'')+'!')}
+ }else if(data){S=Object.assign(blank(),data);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}syncState('ok')}
+ render()});
+
 render();
 try{const k='nosugar.whySeen';if((S.why||[]).length&&S.whyDaily!==false&&localStorage.getItem(k)!==today()){localStorage.setItem(k,today());setTimeout(()=>whyOpen(false),500)}}catch(e){}
 setInterval(()=>{if($('#todayLbl').textContent!==fmt(today()))render()},60000);
@@ -759,5 +895,7 @@ setInterval(clock,1000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script src="firebase-config.js"></script>
+<script type="module" src="cloud.js"></script>
 </body>
 </html>
