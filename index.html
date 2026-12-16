@@ -158,11 +158,14 @@ html{scroll-padding-top:72px}
 .rows .r .bar{background:var(--line);height:12px;margin:0}
 .rows .r .bar i{background:#7a2f86}
 .log{list-style:none;padding:0;margin:0}
-.log li{border-top:1px solid var(--line);padding:10px 0;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.log li{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.log .lh{display:flex;align-items:center;gap:8px;min-height:36px}
+.log .lh .grow{flex:1}
+.log .ld{margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
 .log li b{font-size:15px}
-.tag{display:inline-block;border-radius:8px;padding:0 8px;font-weight:700;font-size:13px}
+.tag{white-space:nowrap;display:inline-block;border-radius:8px;padding:0 8px;font-weight:700;font-size:13px}
 .tag.ok{background:var(--mint);color:#0c2a1e}.tag.no{background:var(--coral);color:#fff}
-.log button{min-height:36px;padding:2px 10px;margin-left:auto;font-size:13px}
+.log .del{flex:none;min-height:36px;width:36px;padding:0;border-radius:10px;font-size:15px;color:var(--mute);display:grid;place-items:center}
 
 /* rewards */
 .titles{display:flex;flex-wrap:wrap;gap:8px}
@@ -825,7 +828,8 @@ function logList(){
  const L=[...S.loops].sort((a,b)=>b.ts-a.ts).slice(0,30);
  $('#log').innerHTML=L.length?L.map(l=>{const d=new Date(l.ts);
   const bits=[l.place,l.emo,l.who,l.before&&'после: '+l.before].filter(Boolean).map(esc).join(' · ');
-  return`<li><span class="tag ${l.res==='ok'?'ok':'no'}">${l.res==='ok'?'победа':'было сладкое'}</span><div><b>${d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}, ${pad(d.getHours())}:${pad(d.getMinutes())}</b> — ${bits||'без деталей'}${l.want?'<br>хотелось: '+esc(l.want):''}${l.need?' · нужно: '+esc(l.need):''}${l.act?'<br>действие: '+esc(l.act):''}</div><button data-id="${esc(l.id)}" aria-label="Удалить запись">Удалить</button></li>`}).join('')
+  const det=[bits,l.need&&'нужно: '+esc(l.need),l.act&&'действие: '+esc(l.act)].filter(Boolean).join('<br>');
+  return`<li><div class="lh"><span class="tag ${l.res==='ok'?'ok':'no'}">${l.res==='ok'?'победа':'было сладкое'}</span><b class="grow">${d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}, ${pad(d.getHours())}:${pad(d.getMinutes())}</b><button class="del" data-id="${esc(l.id)}" aria-label="Удалить запись" title="Удалить">✕</button></div>${det?`<div class="ld">${det}</div>`:''}</li>`}).join('')
   :'<li class="mute">Записей пока нет.</li>';
 }
 $('#log').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const i=S.loops.findIndex(l=>l.id===b.dataset.id);if(i<0)return;const [r]=S.loops.splice(i,1);save();render();undo('Запись удалена',()=>{S.loops.push(r)})};
@@ -869,7 +873,7 @@ function weights(c){
  $('#wNow').textContent=last?last.kg.toFixed(1):'—';
  $('#wDelta').textContent=ws.length>1?((last.kg-ws[0].kg)>0?'+':'')+(last.kg-ws[0].kg).toFixed(1):'—';
  $('#wLeft').textContent=last&&S.target?Math.max(0,last.kg-S.target).toFixed(1):'—';
- $('#wlist').innerHTML=[...ws].reverse().map(w=>`<li><b>${w.kg.toFixed(1)} кг</b><span class="mute">${fmt(w.date)}</span><button data-id="${esc(w.id)}" aria-label="Удалить замер">Удалить</button></li>`).join('')||'<li class="mute">Замеров пока нет.</li>';
+ $('#wlist').innerHTML=[...ws].reverse().map(w=>`<li><div class="lh"><b>${w.kg.toFixed(1)} кг</b><span class="mute grow">${fmt(w.date)}</span><button class="del" data-id="${esc(w.id)}" aria-label="Удалить замер" title="Удалить">✕</button></div></li>`).join('')||'<li class="mute">Замеров пока нет.</li>';
  $('#wNudge').style.display=last&&lastT()&&diff(last.date,today())>=7?'':'none';
  draw();
 }
@@ -881,7 +885,7 @@ function draw(){
  let lo=Math.min(...vals)-1,hi=Math.max(...vals)+1;const L=44,R=12,T=14,B=28;
  const t0=pd(ws[0].date),t1=pd(ws[ws.length-1].date),span=Math.max(1,t1-t0);
  const x=d=>L+(pd(d)-t0)/span*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
- let g='';for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v.toFixed(0)}</text>`}
+ let g='';for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v.toFixed(hi-lo<8?1:0)}</text>`}
  if(!isNaN(tg))g+=`<line x1="${L}" x2="${W-R}" y1="${y(tg)}" y2="${y(tg)}" stroke="var(--mintd)" stroke-dasharray="5 5" stroke-width="2"/><text x="${W-R}" y="${y(tg)-6}" text-anchor="end" font-size="12" fill="var(--mintd)">цель ${tg}</text>`;
  const pts=ws.map(w=>x(w.date)+','+y(w.kg)).join(' ');
  g+=`<polyline points="${pts}" fill="none" stroke="#7a2f86" stroke-width="3" stroke-linejoin="round"/>`+ws.map(w=>`<circle cx="${x(w.date)}" cy="${y(w.kg)}" r="4" fill="#7a2f86"/>`).join('');
