@@ -918,7 +918,7 @@ const aErr=t=>{$('#aErr').textContent=t||''};
 function setTab(t){aTab=t;[...$('#aTabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#aNameF').style.display=t==='up'?'':'none';
  $('#aGo').textContent=t==='up'?'Зарегистрироваться':'Войти';$('#aPass').autocomplete=t==='up'?'new-password':'current-password';aErr()}
 $('#aTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
-const openAuth=()=>{if(!window.cloud){toast(cloudOff||'Вход загружается, попробуй через пару секунд');return}aErr();adlg.showModal()};
+const openAuth=()=>{if(!window.cloud){if(cloudOff){$('#account').scrollIntoView({behavior:'smooth'});toast(cloudOff,null,6000)}else toast('Вход загружается, попробуй через пару секунд');return}aErr();adlg.showModal()};
 $('#acct').onclick=()=>me?$('#account').scrollIntoView({behavior:'smooth'}):openAuth();
 $('#accIn').onclick=openAuth;
 $('#adClose').onclick=()=>adlg.close();
@@ -955,7 +955,10 @@ function merge(loc,rem){const r=Object.assign(blank(),loc,rem);
  r.loops=byId(loc.loops,rem.loops);r.weights=byId(loc.weights,rem.weights);r.why=(rem.why||[]).length?rem.why:(loc.why||[]);
  r.bestMs=Math.max(loc.bestMs||0,rem.bestMs||0);{const m={};[...(loc.attempts||[]),...(rem.attempts||[])].forEach(a=>m[a.from]=a);r.attempts=Object.values(m).sort((a,b)=>a.from-b.from)}return r}
 let cloudOff='';
-window.addEventListener('cloud-off',e=>{cloudOff=e.detail.reason==='no-config'?'Личный кабинет ещё не подключён к серверу':'Сервер входа недоступен — проверь интернет';$('#accOff').style.display='';$('#accOff').textContent=cloudOff});
+window.addEventListener('cloud-off',e=>{const nc=e.detail.reason==='no-config';
+ cloudOff=nc?'Личный кабинет ещё не подключён к серверу':'Не удалось связаться с сервером входа (Google Firebase). Проверь интернет или попробуй через Wi‑Fi.';
+ $('#accOff').style.display='';$('#accOff').innerHTML=esc(cloudOff)+(nc?'':' <button id="accRetry" style="min-height:36px;padding:2px 12px;margin-left:6px">Повторить</button>'+(e.detail.msg?'<br><span style="font-size:12px;opacity:.7">'+esc(e.detail.msg)+'</span>':''));
+ const rb=$('#accRetry');if(rb)rb.onclick=()=>location.reload()});
 window.addEventListener('cloud-error',e=>{const t=errTxt(e.detail);if(adlg.open)aErr(t);else toast(t,null,6000);syncState('bad')});
 window.addEventListener('cloud-msg',e=>toast(e.detail.text));
 window.addEventListener('cloud-saved',e=>syncState('ok',e.detail.at));

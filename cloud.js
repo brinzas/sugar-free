@@ -8,9 +8,16 @@ if (!cfg || !cfg.apiKey) {
   emit('cloud-off', { reason: 'no-config' });
 } else {
   try {
-    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-    const A = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
-    const F = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+    // Модули Firebase с CDN Google; при сбое сети — ещё две попытки.
+    const load = async name => { let err;
+      for (let i = 0; i < 3; i++) {
+        try { return await import(`https://www.gstatic.com/firebasejs/${V}/firebase-${name}.js${i ? '?r=' + i : ''}`); }
+        catch (e) { err = e; await new Promise(r => setTimeout(r, 1200 * (i + 1))); }
+      }
+      throw err; };
+    const { initializeApp } = await load('app');
+    const A = await load('auth');
+    const F = await load('firestore');
 
     const app = initializeApp(cfg);
     const auth = A.getAuth(app);
@@ -92,6 +99,6 @@ if (!cfg || !cfg.apiKey) {
     emit('cloud-ready', {});
   } catch (e) {
     console.error(e);
-    emit('cloud-off', { reason: 'load-failed' });
+    emit('cloud-off', { reason: 'load-failed', msg: String(e && (e.message || e)).slice(0, 160) });
   }
 }
