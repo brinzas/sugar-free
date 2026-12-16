@@ -45,11 +45,9 @@ if (!cfg || !cfg.apiKey) {
       google: async () => {
         const p = new A.GoogleAuthProvider();
         p.setCustomParameters({ prompt: 'select_account' });
-        try { return await A.signInWithPopup(auth, p); }
-        catch (e) {
-          if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') return A.signInWithRedirect(auth, p);
-          throw e;
-        }
+        // Только окно (popup): вход через переадресацию не работает на сайте с другим доменом,
+        // потому что Safari и Chrome блокируют стороннее хранилище и результат входа теряется.
+        return A.signInWithPopup(auth, p);
       },
       signOut: () => A.signOut(auth),
       rename: async name => { await A.updateProfile(auth.currentUser, { displayName: name }); emit('cloud-user', { user: info(auth.currentUser) }); },
